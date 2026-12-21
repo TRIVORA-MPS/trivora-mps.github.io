@@ -100,18 +100,18 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/[0.08]">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8FA1B5] mb-2">
-                  Vision
+                  Our Purpose
                 </p>
                 <p className="text-sm text-[#E4E8EE] leading-relaxed">
-                  Turn ambitious ideas into enduring digital products.
+                  Build technology around people, ideas and real requirements.
                 </p>
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8FA1B5] mb-2">
-                  Mission
+                  Our Direction
                 </p>
                 <p className="text-sm text-[#E4E8EE] leading-relaxed">
-                  Engineer thoughtful software around each client’s unique needs.
+                  Turn ambitious concepts into enduring digital products.
                 </p>
               </div>
             </div>

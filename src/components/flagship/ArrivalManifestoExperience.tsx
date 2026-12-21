@@ -258,11 +258,34 @@ export function ArrivalManifestoExperience() {
     floor.position.set(0, 0, -14);
     scene.add(floor);
 
-    // Subtle recessed architectural guide rails leading into the entrance
+    // Subtle recessed architectural guide rails & progressive floor beacons leading into the entrance
+    const guideLightMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color('#dce9f7'),
+      transparent: true,
+      opacity: 0.25,
+    });
     for (const side of [-1, 1]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 34), brightTrimMat);
-      rail.position.set(side * 2.4, 0.02, 4);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 38), brightTrimMat);
+      rail.position.set(side * 2.45, 0.02, 5);
       scene.add(rail);
+
+      const railGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 36), guideLightMat);
+      railGlow.rotation.x = -Math.PI / 2;
+      railGlow.position.set(side * 2.45, 0.045, 5);
+      scene.add(railGlow);
+
+      // Floor contact-shadow AO band along inner corridor bases
+      const baseShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.6, 40),
+        new THREE.MeshBasicMaterial({
+          color: '#020203',
+          transparent: true,
+          opacity: 0.55,
+        })
+      );
+      baseShadow.rotation.x = -Math.PI / 2;
+      baseShadow.position.set(side * 8.2, 0.01, 4);
+      scene.add(baseShadow);
     }
 
     // === MONUMENTAL EXTERIOR HEADQUARTERS STRUCTURE (SCENE 01) ===
@@ -278,39 +301,99 @@ export function ArrivalManifestoExperience() {
     flankRight.position.set(10.8, 11, 0);
     exteriorGroup.add(flankRight);
 
+    // Architectural concrete panel expansion joints & tiered relief ribs for realistic scale
+    const ribMat = new THREE.MeshStandardMaterial({
+      color: '#1b1d22',
+      roughness: 0.42,
+      metalness: 0.68,
+    });
+    for (let y = 2.8; y <= 19; y += 3.2) {
+      for (const side of [-1, 1]) {
+        const seam = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.06, 0.12), ribMat);
+        seam.position.set(side * 10.8, y, 2.64);
+        exteriorGroup.add(seam);
+      }
+    }
+
     // Stepped cantilevered lintel crowning the entrance
     const lintelMain = new THREE.Mesh(new THREE.BoxGeometry(38, 7.5, 5.6), concreteMat);
     lintelMain.position.set(0, 15.2, 0.2);
     exteriorGroup.add(lintelMain);
 
+    const lintelUnderCove = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.2, 0.24),
+      new THREE.MeshBasicMaterial({
+        color: '#dbe9f8',
+        transparent: true,
+        opacity: 0.3,
+        side: THREE.DoubleSide,
+      })
+    );
+    lintelUnderCove.rotation.x = Math.PI / 2;
+    lintelUnderCove.position.set(0, 11.34, 1.4);
+    exteriorGroup.add(lintelUnderCove);
+
     const lintelBevel = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.32, 6.1), brightTrimMat);
     lintelBevel.position.set(0, 11.4, 0.25);
     exteriorGroup.add(lintelBevel);
 
-    // Vertical machined titanium frame jambs
+    // Vertical machined titanium frame jambs & inner light strips
+    const jambGlowMat = new THREE.MeshBasicMaterial({
+      color: '#e6f1fc',
+      transparent: true,
+      opacity: 0.18,
+    });
     for (const side of [-1, 1]) {
       const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.32, 11.4, 6.0), brightTrimMat);
       jamb.position.set(side * 2.95, 5.7, 0.2);
       exteriorGroup.add(jamb);
+
+      const jambGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 11.1), jambGlowMat);
+      jambGlow.position.set(side * 2.78, 5.6, 2.8);
+      exteriorGroup.add(jambGlow);
 
       // Distant architectural colonnade fins giving true monumental scale
       const fin = new THREE.Mesh(new THREE.BoxGeometry(0.75, 19, 2.4), concreteMat);
       fin.position.set(side * 8.2, 9.5, 5.4);
       exteriorGroup.add(fin);
 
+      const finTrim = new THREE.Mesh(new THREE.BoxGeometry(0.08, 19, 0.08), brightTrimMat);
+      finTrim.position.set(side * 7.8, 9.5, 6.6);
+      exteriorGroup.add(finTrim);
+
       const outerFin = new THREE.Mesh(new THREE.BoxGeometry(1.1, 24, 3.2), concreteMat);
       outerFin.position.set(side * 15.5, 12, 9.5);
       exteriorGroup.add(outerFin);
+
+      // Grounded contact shadow plates beneath fins
+      const finShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.4, 3.6),
+        new THREE.MeshBasicMaterial({ color: '#020203', transparent: true, opacity: 0.6 })
+      );
+      finShadow.rotation.x = -Math.PI / 2;
+      finShadow.position.set(side * 8.2, 0.015, 5.4);
+      exteriorGroup.add(finShadow);
     }
 
-    // === TWO PARTING BRUSHED-TITANIUM PORTAL DOORS ===
+    // === TWO PARTING BRUSHED-TITANIUM PORTAL DOORS WITH MACHINED REVEAL GROOVES ===
+    const doorLeftGroup = new THREE.Group();
+    const doorRightGroup = new THREE.Group();
     const doorLeft = new THREE.Mesh(new THREE.BoxGeometry(2.86, 11.3, 0.55), titaniumMat);
-    doorLeft.position.set(-1.44, 5.65, 0.6);
-    scene.add(doorLeft);
-
     const doorRight = new THREE.Mesh(new THREE.BoxGeometry(2.86, 11.3, 0.55), titaniumMat);
-    doorRight.position.set(1.44, 5.65, 0.6);
-    scene.add(doorRight);
+    doorLeftGroup.add(doorLeft);
+    doorRightGroup.add(doorRight);
+    for (const y of [-3.2, 0, 3.2]) {
+      const grooveL = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.045, 0.04), brightTrimMat);
+      grooveL.position.set(0, y, 0.285);
+      doorLeftGroup.add(grooveL);
+      const grooveR = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.045, 0.04), brightTrimMat);
+      grooveR.position.set(0, y, 0.285);
+      doorRightGroup.add(grooveR);
+    }
+    doorLeftGroup.position.set(-1.44, 5.65, 0.6);
+    doorRightGroup.position.set(1.44, 5.65, 0.6);
+    scene.add(doorLeftGroup);
+    scene.add(doorRightGroup);
 
     // Restrained central architectural seam (brightens gently on camera approach — never pierces headline)
     const seamGlowMat = new THREE.MeshBasicMaterial({
@@ -479,10 +562,16 @@ export function ArrivalManifestoExperience() {
       beamMatCenter.uniforms.uTime.value = elapsed;
       beamMatSide.uniforms.uTime.value = elapsed;
 
-      // Door parting animation (0.14 -> 0.56)
-      const doorOpen = smoothstep(0.14, 0.54, smoothScroll);
-      doorLeft.position.x = -1.44 - doorOpen * 2.85;
-      doorRight.position.x = 1.44 + doorOpen * 2.85;
+      // Progressive architectural lighting activation (15% -> 35%)
+      const lightActivation = smoothstep(0.14, 0.35, smoothScroll);
+      guideLightMat.opacity = 0.22 + lightActivation * 0.65;
+      jambGlowMat.opacity = 0.16 + lightActivation * 0.72;
+      lintelUnderCove.material.opacity = 0.25 + lightActivation * 0.65;
+
+      // Door parting animation (35% -> 62%)
+      const doorOpen = smoothstep(0.32, 0.6, smoothScroll);
+      doorLeftGroup.position.x = -1.44 - doorOpen * 2.95;
+      doorRightGroup.position.x = 1.44 + doorOpen * 2.95;
       doorSeam.visible = doorOpen < 0.06;
 
       // Physical camera glide forward from exterior monument through threshold into Manifesto Hall

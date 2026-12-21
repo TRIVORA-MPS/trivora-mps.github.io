@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { IntroSplash } from './components/IntroSplash';
 import { ScrollProgress } from './components/ScrollProgress';
@@ -22,24 +22,42 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
+/** Full-viewport loader prevents the Footer from flashing upward during lazy route loads. */
 function RouteLoader() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#050505]">
-      <span className="h-px w-16 bg-gradient-to-r from-transparent via-white to-transparent animate-pulse" />
+    <div className="min-h-[100svh] flex items-center justify-center bg-[#050505]">
+      <span className="h-px w-20 bg-gradient-to-r from-transparent via-[#DCE9F7] to-transparent animate-pulse" />
     </div>
   );
 }
 
+const scrollPositions = new Map<string, number>();
+
 function AnimatedRoutes() {
   const location = useLocation();
+  const navType = useNavigationType();
 
-  // Restore scroll to top on route navigation
+  // Save current scroll position continuously for browser Back/Forward (POP) restoration
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname]);
+    const key = location.key || location.pathname;
+    const handleScroll = () => {
+      scrollPositions.set(key, window.scrollY);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [location.key, location.pathname]);
+
+  const handleExitComplete = () => {
+    if (navType === 'POP') {
+      const saved = scrollPositions.get(location.key || location.pathname) ?? 0;
+      window.scrollTo({ top: saved, behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
       <Routes location={location} key={location.pathname}>
         <Route
           path="/"
@@ -181,7 +199,7 @@ export default function App() {
           <ScrollProgress />
           <FlagshipNav />
 
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 min-h-[100svh]">
             <Suspense fallback={<RouteLoader />}>
               <AnimatedRoutes />
             </Suspense>

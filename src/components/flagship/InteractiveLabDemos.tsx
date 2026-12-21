@@ -9,7 +9,8 @@ export type LabDemoId =
   | 'ui-ux'
   | 'ai'
   | 'software'
-  | 'management';
+  | 'management'
+  | 'mvp';
 
 interface InteractiveLabDemoProps {
   demoId: LabDemoId;
@@ -25,6 +26,7 @@ export function InteractiveLabDemo({ demoId }: InteractiveLabDemoProps) {
   if (demoId === 'ui-ux') return <UiUxCompareSlider />;
   if (demoId === 'ai') return <AiPipelineDemo />;
   if (demoId === 'software') return <DashboardSampleDemo />;
+  if (demoId === 'mvp') return <MvpEvolutionDemo />;
   return <BusinessModulesDemo />;
 }
 
@@ -417,6 +419,79 @@ function BusinessModulesDemo() {
       <p className="font-mono text-[10px] text-[#7A828E]">
         Toggle modules to assemble one unified operational platform.
       </p>
+    </div>
+  );
+}
+
+/* 7. Interactive MVP Evolution (Concept -> Prototype -> Final Product) */
+function MvpEvolutionDemo() {
+  const [stage, setStage] = useState<'concept' | 'prototype' | 'final'>('concept');
+  return (
+    <div className="w-full h-full flex flex-col justify-between p-6 sm:p-8 bg-[#090A0D]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8FA1B5]">
+          MVP Evolution Stage
+        </span>
+        <div className="flex gap-1.5">
+          {(['concept', 'prototype', 'final'] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setStage(s)}
+              className={`px-3 py-1 border font-mono text-[10px] uppercase cursor-pointer transition-colors ${
+                stage === s ? 'bg-white text-[#050505] border-white font-medium' : 'border-white/15 text-[#85888E] hover:text-white'
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex-1 flex items-center justify-center py-6">
+        <motion.div
+          key={stage}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+          className={`w-full max-w-md p-6 min-h-[190px] flex flex-col justify-between ${
+            stage === 'concept'
+              ? 'border border-dashed border-white/35 bg-transparent'
+              : stage === 'prototype'
+                ? 'border border-white/25 bg-[#111318]'
+                : 'border border-[#DCE9F7]/70 bg-[#0F131A] shadow-[0_0_40px_rgba(200,224,248,0.12)]'
+          }`}
+        >
+          <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#8FA1B5]">
+            {stage === 'concept' ? '01 · Rough Sketch' : stage === 'prototype' ? '02 · Clickable Build' : '03 · Launch-Ready Product'}
+          </span>
+          {stage === 'concept' && (
+            <div className="space-y-2.5 my-3">
+              <div className="h-5 w-44 border border-dashed border-white/40" />
+              <div className="h-3 w-full border border-dashed border-white/25" />
+              <div className="h-3 w-2/3 border border-dashed border-white/25" />
+            </div>
+          )}
+          {stage === 'prototype' && (
+            <div className="space-y-3 my-3">
+              <p className="font-display text-lg text-[#D4DCE4]">Core booking flow active</p>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="h-10 bg-white/10 border border-white/15" />
+                <div className="h-10 bg-white/10 border border-white/15" />
+              </div>
+            </div>
+          )}
+          {stage === 'final' && (
+            <div className="space-y-3 my-3">
+              <p className="font-display text-2xl font-semibold text-white">Ready for real users.</p>
+              <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                <span className="text-xs text-[#A9B2BE]">Responsive · Tested · Documented</span>
+                <span className="px-3 py-1 bg-white text-[#050505] text-[10px] font-medium">Live v1</span>
+              </div>
+            </div>
+          )}
+        </motion.div>
+      </div>
     </div>
   );
 }

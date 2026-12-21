@@ -422,34 +422,52 @@ export default function StartProjectPage() {
             </div>
 
             {/* Live Blueprint Architecture Preview (TRIVORA 2050 Configurator) */}
-            <div className="border border-white/12 bg-[#0B0D11] p-4 space-y-3">
-              <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.2em] uppercase text-[#8FA1B5]">
+            <div className="border border-white/15 bg-[#0A0D12] p-4 space-y-3.5 relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="absolute -top-10 -right-10 w-36 h-36 rounded-full pointer-events-none opacity-25"
+                style={{
+                  background: 'radial-gradient(circle, rgba(210,230,248,0.55), transparent 70%)',
+                }}
+              />
+              <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.2em] uppercase text-[#8FA1B5] relative z-10">
                 <span>Live Blueprint</span>
-                <span>{form.projectTypes.length} selected</span>
+                <span>{form.projectTypes.length + form.essentialFeatures.length} nodes</span>
               </div>
-              <p className="font-display text-base font-medium text-white truncate">
+              <p className="font-display text-base font-medium text-white truncate relative z-10">
                 {form.projectName || 'Untitled Digital Product'}
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                {form.projectTypes.slice(0, 4).map((id) => (
-                  <span
-                    key={id}
-                    className="px-2 py-0.5 border border-[#DCE9F7]/30 bg-[#121720] font-mono text-[9px] text-[#DCE9F7]"
-                  >
-                    {PROJECT_TYPE_OPTIONS.find((o) => o.id === id)?.label ?? id}
+
+              {/* Live visual node architecture diagram */}
+              <div className="relative z-10 space-y-2">
+                <div className="border border-[#DCE9F7]/40 bg-[#121720] px-3 py-2 flex items-center justify-between">
+                  <span className="font-mono text-[8px] tracking-[0.16em] uppercase text-[#DCE9F7]">
+                    {form.projectTypes[0]
+                      ? PROJECT_TYPE_OPTIONS.find((o) => o.id === form.projectTypes[0])?.label
+                      : 'Select Product Type'}
                   </span>
-                ))}
-                {form.essentialFeatures.slice(0, 3).map((f) => (
-                  <span
-                    key={f}
-                    className="px-2 py-0.5 border border-white/15 bg-[#111317] font-mono text-[9px] text-[#A9B2BE]"
-                  >
-                    {f}
-                  </span>
-                ))}
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DCE9F7]" />
+                </div>
+                {form.essentialFeatures.length > 0 && (
+                  <div className="pl-3 border-l border-white/20 flex flex-wrap gap-1.5">
+                    {form.essentialFeatures.slice(0, 5).map((f) => (
+                      <span
+                        key={f}
+                        className="px-2 py-0.5 border border-white/15 bg-[#101318] font-mono text-[9px] text-[#C4CBD4]"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className="pt-2 border-t border-white/[0.07] flex justify-between font-mono text-[9px] text-[#7F8792]">
-                <span>{form.visualStyles[0] || 'minimalist'}</span>
+
+              <div className="relative z-10">
+                <StyleMiniPreview styleId={form.visualStyles[0] || 'minimalist'} />
+              </div>
+
+              <div className="pt-2 border-t border-white/[0.07] flex justify-between font-mono text-[9px] text-[#7F8792] relative z-10">
+                <span>{form.timeline || 'Flexible'}</span>
                 <span>{form.budgetRange}</span>
               </div>
             </div>

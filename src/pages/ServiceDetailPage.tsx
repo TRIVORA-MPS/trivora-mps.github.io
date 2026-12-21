@@ -13,6 +13,7 @@ function mapDemo(id: string): LabDemoId {
   if (id.includes('ui-ux')) return 'ui-ux';
   if (id.includes('ai')) return 'ai';
   if (id.includes('management')) return 'management';
+  if (id.includes('mvp')) return 'mvp';
   return 'software';
 }
 
