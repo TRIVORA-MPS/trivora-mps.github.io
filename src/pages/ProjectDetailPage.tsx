@@ -2,8 +2,11 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { getProjectBySlug } from '../data/projects';
 import { Reveal } from '../components/Reveal';
+import { HeaderParticleField } from '../components/flagship/HeaderParticleField';
 import { usePageMeta } from '../hooks/usePageMeta';
 import NotFoundPage from './NotFoundPage';
+
+const PARTICLE_OVERLAY_CLASS = 'z-20 opacity-45 mix-blend-screen';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -18,7 +21,7 @@ export default function ProjectDetailPage() {
 
   return (
     <div className="bg-[#050505] pt-28">
-      <section className="section-container py-14 sm:py-20">
+      <section className="section-container relative isolate py-14 sm:py-20">
         <Link
           to="/projects"
           className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A] hover:text-white transition-colors mb-10"
@@ -65,10 +68,12 @@ export default function ProjectDetailPage() {
             commercial results.
           </div>
         )}
+
+        <HeaderParticleField variant="center" className={PARTICLE_OVERLAY_CLASS} />
       </section>
 
       {/* Case study narrative — cohesive 2050 obsidian surface */}
-      <section className="py-20 sm:py-28 bg-[#08090C] border-y border-white/[0.07]">
+      <section className="relative isolate py-20 sm:py-28 bg-[#08090C] border-y border-white/[0.07]">
         <div className="section-container space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
@@ -108,10 +113,11 @@ export default function ProjectDetailPage() {
             </div>
           </div>
         </div>
+        <HeaderParticleField variant="center" className={PARTICLE_OVERLAY_CLASS} />
       </section>
 
       {/* Features, UX, Stack */}
-      <section className="py-20 sm:py-28 bg-[#080808]">
+      <section className="relative isolate py-20 sm:py-28 bg-[#080808]">
         <div className="section-container grid grid-cols-1 lg:grid-cols-12 gap-14">
           <Reveal className="lg:col-span-6 space-y-6">
             <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#71717A]">
@@ -185,6 +191,7 @@ export default function ProjectDetailPage() {
             </div>
           </Reveal>
         </div>
+        <HeaderParticleField variant="center" className={PARTICLE_OVERLAY_CLASS} />
       </section>
     </div>
   );
