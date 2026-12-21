@@ -46,9 +46,8 @@ export default function FoundersPage() {
               <motion.article
                 key={founder.id}
                 layout
-                onClick={() => setActiveId((prev) => (prev === founder.id ? null : founder.id))}
                 transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                className={`relative border overflow-hidden cursor-pointer flex flex-col justify-between transition-colors duration-500 ${
+                className={`relative min-h-[420px] sm:min-h-[480px] md:min-h-[540px] border overflow-hidden flex flex-col justify-between transition-colors duration-500 ${
                   isExpanded
                     ? 'md:flex-[1.85] border-[#DCE9F7]/55 bg-[#0D1015]'
                     : hasActive
@@ -69,14 +68,30 @@ export default function FoundersPage() {
                 />
 
                 {founder.photoUrl ? (
-                  <img
-                    src={founder.photoUrl}
-                    alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
-                    loading="lazy"
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
-                      isExpanded ? 'opacity-85 scale-[1.03]' : 'opacity-65'
-                    }`}
-                  />
+                  <button
+                    type="button"
+                    aria-label={`${isExpanded ? 'Hide' : 'Show'} ${founder.name}'s profile`}
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setActiveId((prev) => (prev === founder.id ? null : founder.id))
+                    }
+                    className="absolute inset-0 z-[1] h-full w-full cursor-pointer p-0 text-left"
+                  >
+                    <img
+                      src={founder.photoUrl}
+                      alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
+                      loading="lazy"
+                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
+                        isExpanded ? 'opacity-85 scale-[1.03]' : 'opacity-65'
+                      }`}
+                    />
+                    <span className="pointer-events-none absolute left-6 top-6 font-mono text-[10px] tracking-[0.22em] text-white/75">
+                      {founder.index}
+                    </span>
+                    <span className="pointer-events-none absolute right-6 top-6 font-mono text-[9px] tracking-[0.18em] uppercase text-white/75">
+                      {isExpanded ? 'Close profile' : 'View profile'}
+                    </span>
+                  </button>
                 ) : (
                   <div className="relative z-10 flex-1 flex flex-col items-center justify-center py-20 md:py-0 min-h-[280px]">
                     <span className="absolute top-6 left-6 font-mono text-[10px] tracking-[0.22em] text-[#6E7785]">
@@ -148,7 +163,6 @@ export default function FoundersPage() {
                                   href={founder.linkedinUrl}
                                   target="_blank"
                                   rel="noreferrer noopener"
-                                  onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
                                 >
                                   <span>LinkedIn</span>
@@ -160,7 +174,6 @@ export default function FoundersPage() {
                                   href={founder.githubUrl}
                                   target="_blank"
                                   rel="noreferrer noopener"
-                                  onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
                                 >
                                   <span>GitHub</span>
@@ -172,7 +185,6 @@ export default function FoundersPage() {
                                   href={founder.portfolioUrl}
                                   target="_blank"
                                   rel="noreferrer noopener"
-                                  onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
                                 >
                                   <span>Portfolio</span>
