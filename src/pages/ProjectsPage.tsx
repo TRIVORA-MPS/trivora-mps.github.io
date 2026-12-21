@@ -43,17 +43,17 @@ export default function ProjectsPage() {
               Selected work · Live experiences
             </p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-[-0.04em] text-white">
-              Five ideas.
-              <span className="block text-[#9AA4B0]">Five live worlds.</span>
+              Six ideas.
+              <span className="block text-[#9AA4B0]">Six live worlds.</span>
             </h2>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
             <p className="text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
-              Explore each working demo firsthand, from a considered optical showroom to an
-              editorial tea store and personal portfolios.
+              Explore six working demos spanning retail, e-commerce, portfolios, event design, and
+              movie discovery.
             </p>
             <p className="mt-4 font-mono text-[10px] tracking-[0.2em] uppercase text-[#71717A]">
-              TRIVORA Studio · 01—05
+              TRIVORA Studio · 01—06
             </p>
           </div>
         </div>
@@ -63,7 +63,11 @@ export default function ProjectsPage() {
             <article
               key={project.url}
               className={`group relative isolate flex min-h-[330px] flex-col overflow-hidden border border-white/[0.1] bg-[#08090C] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 ${
-                project.index === '01' ? 'md:col-span-2 xl:col-span-2' : ''
+                project.index === '01'
+                  ? 'md:col-span-2 xl:col-span-2'
+                  : project.index === '06'
+                    ? 'md:col-span-2 xl:col-span-3'
+                    : ''
               }`}
             >
               <div
@@ -82,7 +86,7 @@ export default function ProjectsPage() {
               </span>
               <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/[0.1] pb-4">
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[#A1AAB5]">
-                  LIVE DEMO / {project.index}
+                  LIVE DEMO · {project.index} / 06
                 </span>
                 <span className="flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] uppercase text-[#8FA1B5]">
                   <span className="h-1.5 w-1.5 bg-[#DCE9F7] shadow-[0_0_10px_rgba(220,233,247,0.7)]" />

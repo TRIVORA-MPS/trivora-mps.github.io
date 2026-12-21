@@ -64,6 +64,14 @@ export const LIVE_DEMO_PROJECTS: LiveDemoProject[] = [
       'A digital wedding invitation featuring the couple’s story, celebration details, and venue information.',
     url: 'https://wedding-website-demo-peach.vercel.app/',
   },
+  {
+    index: '06',
+    name: 'Grand Line — Movie Discovery',
+    category: 'Entertainment · Movie discovery',
+    description:
+      'A movie discovery experience for exploring trending, popular, and top-rated films with genre filters and a watchlist.',
+    url: 'https://one-peice.vercel.app/',
+  },
 ];
 
 export interface ProjectItem {
