@@ -10,7 +10,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 /**
  * TRIVORA 2050 Founders — The Minds:
  * Interactive expanding architectural monolith trio on desktop (hover or tap).
- * Equal prominence by default; zero fabricated photos, bios, or executive titles.
+ * Equal prominence by default; only supplied portraits and verified details are shown.
  */
 export default function FoundersPage() {
   usePageMeta({
@@ -77,7 +77,7 @@ export default function FoundersPage() {
                     src={founder.photoUrl}
                     alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
                     loading="lazy"
-                    className={`absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 ${
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
                       isExpanded ? 'opacity-85 scale-[1.03]' : 'opacity-65'
                     }`}
                   />
@@ -142,7 +142,7 @@ export default function FoundersPage() {
                           )}
                           {!founder.bio && !hasLinks && (
                             <p className="font-mono text-[10px] text-[#7A828E]">
-                              Verified biography, portrait and links can be added in src/data/founders.ts.
+                              Verified biography and links can be added in src/data/founders.ts.
                             </p>
                           )}
                           {hasLinks && (

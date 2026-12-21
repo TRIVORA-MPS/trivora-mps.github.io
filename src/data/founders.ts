@@ -17,7 +17,7 @@ export interface Founder {
 /**
  * Founding team data.
  * All three co-founders receive identical visual weight, typography and presentation.
- * Update real portraits, biographies, interests and verified links here.
+ * Update biographies, interests and verified links here.
  */
 export const FOUNDERS: Founder[] = [
   {
@@ -27,7 +27,7 @@ export const FOUNDERS: Founder[] = [
     initials: 'SN',
     role: 'Co-Founder',
     company: 'TRIVORA',
-    photoUrl: '',
+    photoUrl: '/images/founder-shri-nithish.jpg',
     photoAlt: 'Portrait of Shri Nithish, Co-Founder of TRIVORA',
     bio: '',
     interests: [],
@@ -42,7 +42,7 @@ export const FOUNDERS: Founder[] = [
     initials: 'P',
     role: 'Co-Founder',
     company: 'TRIVORA',
-    photoUrl: '',
+    photoUrl: '/images/founder-pavinesh.jpg',
     photoAlt: 'Portrait of Pavinesh, Co-Founder of TRIVORA',
     bio: '',
     interests: [],
@@ -57,7 +57,7 @@ export const FOUNDERS: Founder[] = [
     initials: 'M',
     role: 'Co-Founder',
     company: 'TRIVORA',
-    photoUrl: '',
+    photoUrl: '/images/founder-murasoli.jpg',
     photoAlt: 'Portrait of Murasoli, Co-Founder of TRIVORA',
     bio: '',
     interests: [],

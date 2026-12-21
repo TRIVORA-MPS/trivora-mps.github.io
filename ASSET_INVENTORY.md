@@ -17,6 +17,9 @@ Shared brand identifiers (`TrivoraMark.tsx`, `favicon.svg`) are intentionally re
 | `svc-mobile-trio.jpg` | Projects (`/projects` · `Mobile Applications`) | Concept 03 — Field Companion Mobile Suite | Three floating matte-titanium smartphones | 16:9 | Hover perspective + detail link | Generated studio photo |
 | `project-ai-mobile.jpg` | Projects (`/projects` · `AI & Automation`) | Concept 04 — Intelligent Document Flow | Dual matte-black smartphones on basalt slab | 16:9 | Hover perspective + detail link | Generated studio photo |
 | `project-ops-laptop.jpg` | Projects (`/projects` · `Custom Software`) | Concept 05 — Operations Command Architecture | Matte-black laptop on dark monolith pedestal | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `founder-shri-nithish.jpg` | Founders (`/founders`) | Shri Nithish portrait | Cool-toned monochrome founder portrait | 3:4 | Expands with founder card | Supplied portrait, color graded |
+| `founder-pavinesh.jpg` | Founders (`/founders`) | Pavinesh portrait | Cool-toned monochrome founder portrait | 3:4 | Expands with founder card | Supplied portrait, color graded |
+| `founder-murasoli.jpg` | Founders (`/founders`) | Murasoli portrait | Cool-toned monochrome founder portrait | 3:4 | Expands with founder card | Supplied portrait, color graded |
 
 ## Exclusive Interactive Motion & SVG Compositions (`src/components/`)
 
