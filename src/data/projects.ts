@@ -15,6 +15,57 @@ export const PROJECT_FILTERS: ProjectCategoryFilter[] = [
   'Custom Software',
 ];
 
+export interface LiveDemoProject {
+  index: string;
+  name: string;
+  category: string;
+  description: string;
+  url: string;
+}
+
+export const LIVE_DEMO_PROJECTS: LiveDemoProject[] = [
+  {
+    index: '01',
+    name: 'Saropavi Opticals',
+    category: 'Retail · Optical showroom',
+    description:
+      'An optical retailer experience with eyewear collections, an interactive showcase, and showroom information.',
+    url: 'https://saropavi-opticals.vercel.app/',
+  },
+  {
+    index: '02',
+    name: 'OCHA — A World of Tea',
+    category: 'E-commerce · Tea',
+    description:
+      'A tea storefront presenting curated loose-leaf harvests and botanical infusions from heritage growing regions.',
+    url: 'https://ocha-tea-store.vercel.app/',
+  },
+  {
+    index: '03',
+    name: 'Murasoli Balaji — Developer Portfolio',
+    category: 'Portfolio · Software & AI',
+    description:
+      'A developer portfolio highlighting software engineering, full-stack, and AI projects.',
+    url: 'https://murasolib.github.io/',
+  },
+  {
+    index: '04',
+    name: 'Pavinesh D P — Portfolio',
+    category: 'Portfolio · Computer engineering',
+    description:
+      'A computer engineering portfolio exploring software development, AI, and cybersecurity.',
+    url: 'https://pavinesh-portfolio.vercel.app/',
+  },
+  {
+    index: '05',
+    name: 'Meenakshi & Karthik — Wedding Demo',
+    category: 'Event · Wedding invitation',
+    description:
+      'A digital wedding invitation featuring the couple’s story, celebration details, and venue information.',
+    url: 'https://wedding-website-demo-peach.vercel.app/',
+  },
+];
+
 export interface ProjectItem {
   id: string;
   slug: string;

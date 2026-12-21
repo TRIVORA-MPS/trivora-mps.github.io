@@ -2,7 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS, PROJECT_FILTERS, type ProjectCategoryFilter } from '../data/projects';
+import {
+  LIVE_DEMO_PROJECTS,
+  PROJECTS,
+  PROJECT_FILTERS,
+  type ProjectCategoryFilter,
+} from '../data/projects';
 import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
 import { EDITORIAL_EASE } from '../components/Reveal';
 import { CurtainImage, InteractiveTiltStage } from '../components/MotionPrimitives';
@@ -12,7 +17,7 @@ export default function ProjectsPage() {
   usePageMeta({
     title: 'Projects & Concept Work — TRIVORA',
     description:
-      'Explore TRIVORA’s concept projects and internal prototypes across custom software, web applications, mobile apps, AI automation and editorial websites.',
+      'Explore live TRIVORA demos alongside concept projects and internal prototypes across websites, software, mobile apps, and AI automation.',
   });
 
   const [activeFilter, setActiveFilter] = useState<ProjectCategoryFilter>('All');
@@ -28,10 +33,59 @@ export default function ProjectsPage() {
         eyebrow="Projects · Digital Museum"
         titleLine1="Ideas shaped into"
         titleLine2="tangible products."
-        subtitle="Original architectural concepts and internal prototypes — transparently labeled."
+        subtitle="Live demos, original concepts, and internal prototypes — clearly identified."
         variant="left"
       />
+      <section className="section-container py-16 sm:py-20">
+        <div className="mb-10">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8FA1B5] mb-3">
+            Built by TRIVORA · Live demos
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
+            Explore the live work.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {LIVE_DEMO_PROJECTS.map((project) => (
+            <article
+              key={project.url}
+              className="flex flex-col border border-[#1E1E1E] bg-[#0B0B0B] p-6 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A]">
+                  {project.index} / 05
+                </span>
+                <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#8FA1B5] text-right">
+                  {project.category}
+                </span>
+              </div>
+              <h3 className="mt-8 font-display text-xl font-medium text-white">
+                {project.name}
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#A1A1AA]">
+                {project.description}
+              </p>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-7 inline-flex items-center gap-2 border-t border-[#262626] pt-4 text-sm font-medium text-white transition-colors hover:text-[#DCE9F7]"
+              >
+                <span>Open live demo</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section-container py-16 sm:py-24">
+        <div className="mb-8">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8FA1B5]">
+            Concept & prototype showcase
+          </p>
+        </div>
 
         {/* Category Filters */}
         <div
