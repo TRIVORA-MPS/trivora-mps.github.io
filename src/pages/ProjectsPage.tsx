@@ -62,13 +62,7 @@ export default function ProjectsPage() {
           {LIVE_DEMO_PROJECTS.map((project) => (
             <article
               key={project.url}
-              className={`group relative isolate flex min-h-[330px] flex-col overflow-hidden border border-white/[0.1] bg-[#08090C] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 ${
-                project.index === '01'
-                  ? 'md:col-span-2 xl:col-span-2'
-                  : project.index === '06'
-                    ? 'md:col-span-2 xl:col-span-3'
-                    : ''
-              }`}
+              className="group relative isolate flex h-[400px] flex-col overflow-hidden border border-white/[0.1] bg-[#08090C] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 sm:h-[370px] sm:p-8 xl:h-[350px]"
             >
               <div
                 aria-hidden="true"
@@ -95,9 +89,7 @@ export default function ProjectsPage() {
               </div>
               <div className="relative z-10 mt-8">
                 <h3
-                  className={`max-w-2xl font-display font-medium leading-tight tracking-[-0.025em] text-white ${
-                    project.index === '01' ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-2xl'
-                  }`}
+                  className="max-w-2xl font-display text-xl font-medium leading-tight tracking-[-0.025em] text-white sm:text-2xl"
                 >
                   {project.name}
                 </h3>
