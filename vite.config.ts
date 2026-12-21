@@ -19,6 +19,9 @@ export default defineConfig({
           if (id.includes('node_modules/framer-motion/') || id.includes('node_modules/gsap/')) {
             return 'motion';
           }
+          if (id.includes('node_modules/three/')) {
+            return 'three';
+          }
           if (id.includes('node_modules/@supabase/')) {
             return 'supabase';
           }
