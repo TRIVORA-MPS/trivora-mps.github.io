@@ -7,6 +7,7 @@ import { FAQ_ITEMS } from '../data/faq';
 import { submitGeneralContact } from '../lib/inquiryApi';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Reveal, EDITORIAL_EASE } from '../components/Reveal';
+import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
 import { ContactVisual } from '../components/ContactVisual';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -59,25 +60,22 @@ export default function ContactPage() {
     'w-full bg-[#111111] border border-[#262626] focus:border-white px-4 py-3.5 text-sm text-white placeholder:text-[#52525B] outline-none transition-colors';
 
   return (
-    <div className="bg-[#050505] pt-28">
+    <div className="bg-[#050505]">
+      <ArchitecturalHeader
+        eyebrow="Contact · The Connection"
+        titleLine1="Every great idea"
+        titleLine2="begins somewhere."
+        subtitle="Tell us what you have in mind."
+        variant="horizon"
+      />
       <section className="section-container py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
           {/* Left column editorial info */}
           <div className="lg:col-span-5 space-y-10">
             <Reveal>
-              <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-6">
-                Contact
-              </p>
-              <h1
-                className="font-display font-semibold tracking-[-0.036em] leading-[1.02] text-white"
-                style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.5rem)' }}
-              >
-                Great things begin
-                <br />
-                <span className="text-[#71717A]">with a conversation.</span>
-              </h1>
-              <p className="mt-6 text-base text-[#A1A1AA] leading-relaxed">
-                Start a conversation — or share full specs inside our 7-step project portal.
+              <p className="text-base text-[#A9B2BE] leading-relaxed">
+                Send a general note here — or configure full requirements inside our 7-step
+                blueprint portal.
               </p>
               <div className="mt-8">
                 <ContactVisual />

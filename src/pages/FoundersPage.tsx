@@ -8,31 +8,36 @@ import { EDITORIAL_EASE } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 /**
- * V3 Founders Page:
- * Equal prominence, minimalist default, interactive click/tap reveal.
- * Zero invented portraits, biographies or executive titles.
+ * TRIVORA 2050 Founders — The Minds:
+ * Interactive expanding architectural monolith trio on desktop (hover or tap).
+ * Equal prominence by default; zero fabricated photos, bios, or executive titles.
  */
 export default function FoundersPage() {
   usePageMeta({
-    title: 'Founders — TRIVORA | Three minds. One vision.',
+    title: 'Founders — TRIVORA | The Minds',
     description: 'Meet Shri Nithish, Pavinesh, and Murasoli — Co-Founders of TRIVORA.',
   });
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   return (
     <div className="bg-[#050505]">
       <ArchitecturalHeader
-        eyebrow="Founders · Equal Leadership"
+        eyebrow="Founders · The Minds"
         titleLine1="Three minds."
         titleLine2="One vision."
         variant="triad"
       />
 
-      <section className="section-container py-20 sm:py-28">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+      {/* Interactive Expanding Architectural Trio */}
+      <section className="section-container py-16 sm:py-24">
+        <div
+          onMouseLeave={() => setActiveId(null)}
+          className="flex flex-col md:flex-row gap-4 lg:gap-6 md:min-h-[540px]"
+        >
           {FOUNDERS.map((founder) => {
-            const expanded = selectedId === founder.id;
+            const isExpanded = activeId === founder.id;
+            const hasActive = activeId !== null;
             const hasLinks =
               Boolean(founder.linkedinUrl) ||
               Boolean(founder.githubUrl) ||
@@ -42,128 +47,149 @@ export default function FoundersPage() {
               <motion.article
                 key={founder.id}
                 layout
-                transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
-                className={`border transition-colors duration-300 ${
-                  expanded ? 'border-white bg-[#101010]' : 'border-[#222222] bg-[#0A0A0A] hover:border-[#52525B]'
+                onMouseEnter={() => {
+                  if (window.innerWidth >= 768) setActiveId(founder.id);
+                }}
+                onClick={() => setActiveId((prev) => (prev === founder.id ? null : founder.id))}
+                transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+                className={`relative border overflow-hidden cursor-pointer flex flex-col justify-between transition-colors duration-500 ${
+                  isExpanded
+                    ? 'md:flex-[1.85] border-[#DCE9F7]/55 bg-[#0D1015]'
+                    : hasActive
+                      ? 'md:flex-[0.85] border-white/10 bg-[#08090C]'
+                      : 'md:flex-1 border-white/15 bg-[#0A0C0F] hover:border-white/40'
                 }`}
               >
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setSelectedId((prev) => (prev === founder.id ? null : founder.id))}
-                  className="w-full text-left cursor-pointer"
-                >
-                  <div
-                    className={`relative overflow-hidden bg-[#070707] border-b border-[#1E1E1E] flex items-center justify-center transition-all duration-500 ${
-                      expanded ? 'aspect-[4/4.3]' : 'aspect-[4/5]'
+                {/* Soft overhead icy spotlight beam inside each monolith */}
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 pointer-events-none transition-opacity duration-700 ${
+                    isExpanded ? 'opacity-100' : 'opacity-45'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 68% 58% at 50% 0%, rgba(212,230,248,0.22), transparent 68%)',
+                  }}
+                />
+
+                {founder.photoUrl ? (
+                  <img
+                    src={founder.photoUrl}
+                    alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
+                    loading="lazy"
+                    className={`absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 ${
+                      isExpanded ? 'opacity-85 scale-[1.03]' : 'opacity-65'
                     }`}
-                  >
-                    {founder.photoUrl ? (
-                      <img
-                        src={founder.photoUrl}
-                        alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
-                        loading="lazy"
-                        className={`w-full h-full object-cover grayscale transition-transform duration-700 ${
-                          expanded ? 'scale-[1.04]' : ''
-                        }`}
-                      />
-                    ) : (
-                      <>
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0"
-                          style={{
-                            background:
-                              'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.09), transparent 62%)',
-                          }}
-                        />
-                        <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.2em] text-[#52525B]">
-                          {founder.index}
-                        </span>
-                        <span
-                          className="font-display font-semibold tracking-[0.14em] text-white select-none transition-transform duration-500"
-                          style={{
-                            fontSize: 'clamp(3rem, 5vw, 4.5rem)',
-                            paddingLeft: '0.14em',
-                            transform: expanded ? 'scale(1.08)' : 'scale(1)',
-                          }}
-                        >
-                          {founder.initials}
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="p-6 sm:p-7 flex items-baseline justify-between gap-4">
-                    <div>
-                      <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-white">
-                        {founder.name}
-                      </h2>
-                      <p className="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-[#A1A1AA]">
-                        {founder.role}, {founder.company}
-                      </p>
-                    </div>
-                    <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A]">
-                      {expanded ? 'Close' : 'View'}
+                  />
+                ) : (
+                  <div className="relative z-10 flex-1 flex flex-col items-center justify-center py-20 md:py-0 min-h-[280px]">
+                    <span className="absolute top-6 left-6 font-mono text-[10px] tracking-[0.22em] text-[#6E7785]">
+                      {founder.index}
                     </span>
-                  </div>
-                </button>
+                    <span className="absolute top-6 right-6 font-mono text-[10px] tracking-[0.22em] text-[#6E7785]">
+                      {founder.company}
+                    </span>
 
-                <AnimatePresence initial={false}>
-                  {expanded && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                      className="overflow-hidden"
+                    <motion.span
+                      animate={{ scale: isExpanded ? 1.12 : 1 }}
+                      transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+                      className="font-display font-semibold tracking-[0.14em] text-white select-none"
+                      style={{ fontSize: 'clamp(3.25rem, 6vw, 5.25rem)', paddingLeft: '0.14em' }}
                     >
-                      <div className="px-6 sm:px-7 pb-7 pt-2 border-t border-[#1E1E1E] space-y-4">
-                        <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                          {founder.bio || 'Profile details and portrait can be added directly in src/data/founders.ts.'}
-                        </p>
-                        {founder.interests && founder.interests.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {founder.interests.map((item) => (
-                              <span
-                                key={item}
-                                className="px-2.5 py-1 border border-[#262626] font-mono text-[10px] text-[#D4D4D8]"
-                              >
-                                {item}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        {hasLinks && (
-                          <div className="flex flex-wrap gap-4 pt-1">
-                            {founder.linkedinUrl && (
-                              <a
-                                href={founder.linkedinUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white"
-                              >
-                                <span>LinkedIn</span>
-                                <ArrowUpRight className="w-3 h-3" />
-                              </a>
-                            )}
-                            {founder.githubUrl && (
-                              <a
-                                href={founder.githubUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white"
-                              >
-                                <span>GitHub</span>
-                                <ArrowUpRight className="w-3 h-3" />
-                              </a>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      {founder.initials}
+                    </motion.span>
+                    <span
+                      className={`mt-5 h-px bg-[#DCE9F7] transition-all duration-500 ${
+                        isExpanded ? 'w-24 opacity-90' : 'w-12 opacity-35'
+                      }`}
+                    />
+                  </div>
+                )}
+
+                {/* Bottom founder identity plate */}
+                <div className="relative z-10 p-7 sm:p-8 border-t border-white/[0.08] bg-gradient-to-t from-[#050505]/95 via-[#07080B]/85 to-transparent">
+                  <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">
+                    {founder.name}
+                  </h2>
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-[#9AA5B2]">
+                    {founder.role}, {founder.company}
+                  </p>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
+                          {founder.bio && (
+                            <p className="text-sm text-[#C4CBD4] leading-relaxed">{founder.bio}</p>
+                          )}
+                          {founder.interests && founder.interests.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {founder.interests.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="px-2 py-0.5 border border-white/15 font-mono text-[10px] text-[#DCE9F7]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {!founder.bio && !hasLinks && (
+                            <p className="font-mono text-[10px] text-[#7A828E]">
+                              Verified biography, portrait and links can be added in src/data/founders.ts.
+                            </p>
+                          )}
+                          {hasLinks && (
+                            <div className="flex flex-wrap gap-5 pt-1">
+                              {founder.linkedinUrl && (
+                                <a
+                                  href={founder.linkedinUrl}
+                                  target="_blank"
+                                  rel="noreferrer noopener"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
+                                >
+                                  <span>LinkedIn</span>
+                                  <ArrowUpRight className="w-3 h-3" />
+                                </a>
+                              )}
+                              {founder.githubUrl && (
+                                <a
+                                  href={founder.githubUrl}
+                                  target="_blank"
+                                  rel="noreferrer noopener"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
+                                >
+                                  <span>GitHub</span>
+                                  <ArrowUpRight className="w-3 h-3" />
+                                </a>
+                              )}
+                              {founder.portfolioUrl && (
+                                <a
+                                  href={founder.portfolioUrl}
+                                  target="_blank"
+                                  rel="noreferrer noopener"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white hover:text-[#DCE9F7]"
+                                >
+                                  <span>Portfolio</span>
+                                  <ArrowUpRight className="w-3 h-3" />
+                                </a>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </motion.article>
             );
           })}
@@ -172,12 +198,17 @@ export default function FoundersPage() {
 
       <section className="py-24 bg-[#07080B] border-t border-white/[0.07]">
         <div className="section-container flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
-            Build directly with the founders.
-          </h2>
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8FA1B5] mb-2">
+              Different perspectives. Shared ambition.
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
+              Build directly with the founders.
+            </h2>
+          </div>
           <Link
             to="/start-project"
-            className="inline-flex items-center justify-center gap-2 bg-white text-[#050505] hover:bg-[#DCE9F7] px-7 py-3.5 text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#050505] hover:bg-[#DCE9F7] px-7 py-3.5 text-sm font-medium shrink-0 transition-colors"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-4 h-4" />
