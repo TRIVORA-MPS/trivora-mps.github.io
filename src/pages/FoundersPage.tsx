@@ -9,7 +9,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 /**
  * TRIVORA 2050 Founders — The Minds:
- * Interactive expanding architectural monolith trio on desktop (hover or tap).
+ * Interactive expanding architectural monolith trio on click or tap.
  * Equal prominence by default; only supplied portraits and verified details are shown.
  */
 export default function FoundersPage() {
@@ -32,7 +32,6 @@ export default function FoundersPage() {
       {/* Interactive Expanding Architectural Trio */}
       <section className="section-container py-16 sm:py-24">
         <div
-          onMouseLeave={() => setActiveId(null)}
           className="flex flex-col md:flex-row gap-4 lg:gap-6 md:min-h-[540px]"
         >
           {FOUNDERS.map((founder) => {
@@ -47,9 +46,6 @@ export default function FoundersPage() {
               <motion.article
                 key={founder.id}
                 layout
-                onMouseEnter={() => {
-                  if (window.innerWidth >= 768) setActiveId(founder.id);
-                }}
                 onClick={() => setActiveId((prev) => (prev === founder.id ? null : founder.id))}
                 transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
                 className={`relative border overflow-hidden cursor-pointer flex flex-col justify-between transition-colors duration-500 ${
