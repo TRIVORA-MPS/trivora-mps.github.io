@@ -16,6 +16,7 @@ interface Particle {
 
 interface HeaderParticleFieldProps {
   variant?: 'center' | 'left' | 'triad' | 'horizon';
+  className?: string;
 }
 
 /**
@@ -27,7 +28,7 @@ interface HeaderParticleFieldProps {
  * pauses offscreen via IntersectionObserver, and falls back statically for
  * prefers-reduced-motion.
  */
-export function HeaderParticleField({ variant = 'left' }: HeaderParticleFieldProps) {
+export function HeaderParticleField({ variant = 'left', className = '' }: HeaderParticleFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -269,7 +270,7 @@ export function HeaderParticleField({ variant = 'left' }: HeaderParticleFieldPro
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none"
+      className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}
     />
   );
 }
