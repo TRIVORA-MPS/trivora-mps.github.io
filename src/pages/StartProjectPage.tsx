@@ -421,6 +421,39 @@ export default function StartProjectPage() {
               </p>
             </div>
 
+            {/* Live Blueprint Architecture Preview (TRIVORA 2050 Configurator) */}
+            <div className="border border-white/12 bg-[#0B0D11] p-4 space-y-3">
+              <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.2em] uppercase text-[#8FA1B5]">
+                <span>Live Blueprint</span>
+                <span>{form.projectTypes.length} selected</span>
+              </div>
+              <p className="font-display text-base font-medium text-white truncate">
+                {form.projectName || 'Untitled Digital Product'}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {form.projectTypes.slice(0, 4).map((id) => (
+                  <span
+                    key={id}
+                    className="px-2 py-0.5 border border-[#DCE9F7]/30 bg-[#121720] font-mono text-[9px] text-[#DCE9F7]"
+                  >
+                    {PROJECT_TYPE_OPTIONS.find((o) => o.id === id)?.label ?? id}
+                  </span>
+                ))}
+                {form.essentialFeatures.slice(0, 3).map((f) => (
+                  <span
+                    key={f}
+                    className="px-2 py-0.5 border border-white/15 bg-[#111317] font-mono text-[9px] text-[#A9B2BE]"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+              <div className="pt-2 border-t border-white/[0.07] flex justify-between font-mono text-[9px] text-[#7F8792]">
+                <span>{form.visualStyles[0] || 'minimalist'}</span>
+                <span>{form.budgetRange}</span>
+              </div>
+            </div>
+
             {/* Linear progress */}
             <div>
               <div className="flex justify-between font-mono text-[10px] text-[#71717A] mb-2">

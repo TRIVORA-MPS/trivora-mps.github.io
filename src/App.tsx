@@ -3,12 +3,12 @@ import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { IntroSplash } from './components/IntroSplash';
 import { ScrollProgress } from './components/ScrollProgress';
-import { Navbar } from './components/Navbar';
+import { FlagshipNav } from './components/flagship/FlagshipNav';
 import { Footer } from './components/Footer';
 import { PageTransition } from './components/PageTransition';
 
 // Route-level code splitting for fast initial load
-const HomePage = lazy(() => import('./pages/HomePage'));
+const HomePage = lazy(() => import('./pages/FlagshipPrototypePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
@@ -179,7 +179,7 @@ export default function App() {
           <div className="grain-overlay" aria-hidden="true" />
           <IntroSplash onComplete={handleIntroComplete} />
           <ScrollProgress />
-          <Navbar />
+          <FlagshipNav />
 
           <main id="main-content" className="flex-1">
             <Suspense fallback={<RouteLoader />}>

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROJECT_FILTERS, type ProjectCategoryFilter } from '../data/projects';
-import { Reveal, EDITORIAL_EASE } from '../components/Reveal';
+import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
+import { EDITORIAL_EASE } from '../components/Reveal';
 import { CurtainImage, InteractiveTiltStage } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -22,25 +23,15 @@ export default function ProjectsPage() {
       : PROJECTS.filter((project) => project.filterCategories.includes(activeFilter));
 
   return (
-    <div className="bg-[#050505] pt-28">
+    <div className="bg-[#050505]">
+      <ArchitecturalHeader
+        eyebrow="Projects · Digital Museum"
+        titleLine1="Ideas shaped into"
+        titleLine2="tangible products."
+        subtitle="Original architectural concepts and internal prototypes — transparently labeled."
+        variant="left"
+      />
       <section className="section-container py-16 sm:py-24">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-6">
-            Selected Work &amp; Concept Explorations
-          </p>
-          <h1
-            className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white max-w-5xl"
-            style={{ fontSize: 'clamp(2.5rem, 6.2vw, 5.5rem)' }}
-          >
-            Ideas shaped into
-            <br />
-            <span className="text-[#71717A]">tangible products.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-            Every entry below is transparently labeled. Demonstration entries are original
-            architecture concepts and internal prototypes — never fabricated client work.
-          </p>
-        </Reveal>
 
         {/* Category Filters */}
         <div

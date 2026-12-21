@@ -67,42 +67,42 @@ export default function ProjectDetailPage() {
         )}
       </section>
 
-      {/* Case study narrative on light contrast surface */}
-      <section className="surface-light py-20 sm:py-28">
+      {/* Case study narrative — cohesive 2050 obsidian surface */}
+      <section className="py-20 sm:py-28 bg-[#08090C] border-y border-white/[0.07]">
         <div className="section-container space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
-              <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#52525B]">
+              <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8FA1B5]">
                 Overview
               </p>
             </div>
-            <div className="lg:col-span-8 text-lg sm:text-xl text-[#18181B] leading-relaxed">
+            <div className="lg:col-span-8 text-lg sm:text-xl text-[#E4E8EE] leading-relaxed">
               {project.overview}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-[#D4D4D8]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-white/[0.08]">
             <div>
-              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
-                Original Requirement
+              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8FA1B5] mb-3">
+                The Challenge
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#3F3F46] leading-relaxed">
-                {project.requirement}
-              </p>
-            </div>
-            <div>
-              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
-                Problem Statement
-              </h2>
-              <p className="text-sm sm:text-[15px] text-[#3F3F46] leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-[#A9B2BE] leading-relaxed">
                 {project.problemStatement}
               </p>
             </div>
             <div>
-              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
-                Proposed Solution
+              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8FA1B5] mb-3">
+                The Requirement
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#3F3F46] leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-[#A9B2BE] leading-relaxed">
+                {project.requirement}
+              </p>
+            </div>
+            <div>
+              <h2 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8FA1B5] mb-3">
+                The Product
+              </h2>
+              <p className="text-sm sm:text-[15px] text-[#A9B2BE] leading-relaxed">
                 {project.proposedSolution}
               </p>
             </div>
