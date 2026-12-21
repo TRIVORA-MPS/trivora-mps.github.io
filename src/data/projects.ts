@@ -33,120 +33,195 @@ export interface ProjectItem {
   userExperience: string;
   developmentApproach: string;
   technologies: string[];
-  /** Optional real image path inside /public/images/ — falls back to realistic device mockup component */
-  imageUrl?: string;
-  imageAlt?: string;
+  imageUrl: string;
+  imageAlt: string;
   demoUrl?: string;
-  mockupVariant: 'laptop-ops' | 'mobile-ai' | 'desktop-editorial';
+  mockupVariant: 'laptop-ops' | 'mobile-ai' | 'desktop-editorial' | 'webapp-suite' | 'mobile-trio';
 }
 
 /**
- * Transparently labeled project showcase.
- * Never fabricate client names, testimonials or business outcomes.
+ * 5 strictly distinct domain showcase concepts — 1 exclusive image and 1 original
+ * description per filter domain (`Websites`, `Web Applications`, `Mobile Applications`,
+ * `AI & Automation`, `Custom Software`).
+ *
+ * Truthfulness rule: Zero fabricated client names, testimonials or business outcomes.
  * Update `isConcept: false` only for verified delivered engagements.
  */
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'meridian-ops',
-    slug: 'operations-command-architecture',
-    index: '01',
-    name: 'Operations Command Architecture',
-    category: 'Custom Software & Web Application',
-    filterCategories: ['Web Applications', 'Custom Software'],
-    status: 'Concept Project',
-    isConcept: true,
-    tagline: 'A calm, role-aware operational workspace designed to replace fragmented internal spreadsheets.',
-    overview:
-      'An original architectural concept exploring how multi-team task tracking, inquiry lifecycles and structured approvals can live inside one high-contrast, keyboard-friendly platform.',
-    requirement:
-      'Demonstrate how custom management software organizes records, ownership and progress statuses without overwhelming operators.',
-    problemStatement:
-      'Growing teams frequently lose operational visibility across disconnected spreadsheets, email threads and messaging apps, resulting in duplicated effort and unclear handoffs.',
-    proposedSolution:
-      'A modular web application combining searchable record views, structured status pipelines, assignment controls, internal notes and clean exportable summaries.',
-    features: [
-      'Filterable inquiry & project lifecycle table',
-      'Slide-over detail workspace with internal notes',
-      'Role-based access & founder/owner assignment',
-      'Structured status pipeline from New to Completed',
-      'One-click CSV & print-ready brief export',
-    ],
-    userExperience:
-      'Designed around restrained monochromatic hierarchy so critical statuses, unread items and next actions read instantly without visual noise.',
-    developmentApproach:
-      'Component-driven TypeScript frontend paired with strict relational schema design and server-enforced Row Level Security policies.',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase'],
-    imageUrl: '/images/project-ops-laptop.jpg',
-    imageAlt: 'Concept preview of Operations Command Architecture displayed on a matte-black laptop',
-    mockupVariant: 'laptop-ops',
-  },
-  {
-    id: 'atlas-workflow',
-    slug: 'intelligent-document-flow',
-    index: '02',
-    name: 'Intelligent Document Flow',
-    category: 'AI, Automation & Mobile Concept',
-    filterCategories: ['AI & Automation', 'Mobile Applications', 'Web Applications'],
-    status: 'Internal Prototype',
-    isConcept: true,
-    tagline: 'Human-in-the-loop intake parsing and approval interface built for clarity and trust.',
-    overview:
-      'An internal concept study examining how AI-assisted extraction can speed up repetitive requirement intake while preserving full human verification before any action commits.',
-    requirement:
-      'Explore mobile-first review ergonomics for approving, editing or rejecting structured summaries derived from unstructured client messages and briefs.',
-    problemStatement:
-      'Manual triage of long-form submissions consumes hours, yet fully automated black-box routing undermines accuracy and stakeholder confidence.',
-    proposedSolution:
-      'A dual-view mobile & web workflow pairing highlighted source excerpts alongside editable structured fields and explicit human sign-off controls.',
-    features: [
-      'Structured field extraction from plain-language briefs',
-      'Side-by-side source highlight verification',
-      'Confidence cues prompting manual review when ambiguous',
-      'One-tap approval, edit or clarification routing',
-      'Server-side secret handling & audit trail',
-    ],
-    userExperience:
-      'Thumb-friendly approval cards, clear typographic separation between source text and proposed fields, and crisp tactile state feedback.',
-    developmentApproach:
-      'API-first orchestration keeping model credentials exclusively server-side, paired with a responsive React/Flutter-ready interface pattern.',
-    technologies: ['Flutter', 'TypeScript', 'Python', 'REST APIs', 'Supabase Edge'],
-    imageUrl: '/images/project-ai-mobile.jpg',
-    imageAlt: 'Internal prototype preview of Intelligent Document Flow displayed on two matte-black smartphones',
-    mockupVariant: 'mobile-ai',
-  },
-  {
-    id: 'monolith-commerce',
+    id: 'editorial-flagship',
     slug: 'editorial-digital-flagship',
-    index: '03',
+    index: '01',
     name: 'Editorial Digital Flagship',
     category: 'Website & Brand Experience',
     filterCategories: ['Websites'],
     status: 'Concept Project',
     isConcept: true,
-    tagline: 'High-contrast corporate storytelling and product showcase built for speed and restraint.',
+    tagline:
+      'High-contrast corporate storytelling website crafted for typography, speed and visual restraint.',
     overview:
-      'A web design and frontend architecture study demonstrating how bold editorial typography, alternating light/dark contrast bands and intentional motion elevate digital presence.',
+      'A web design and frontend architecture study showing how disciplined negative space, crisp editorial grids and fast static delivery elevate brand perception without clutter.',
     requirement:
-      'Create a scalable multi-page website pattern that feels refined like a flagship consumer hardware launch without heavy runtime overhead.',
+      'Deliver a responsive multi-page flagship website that feels composed like an architectural print monograph while painting rapidly on every device.',
     problemStatement:
-      'Generic agency and product templates blur together behind rounded card grids, loud gradients and sluggish asset-heavy bundles.',
+      'Generic corporate templates hide messaging behind repetitive rounded cards, stock illustrations and sluggish script-heavy bundles.',
     proposedSolution:
-      'A static-first multi-page React framework pairing code-split routes, crisp responsive spacing, masked editorial reveals and alternating obsidian/platinum chapters.',
+      'A static-first responsive layout pairing route-level code splitting, semantic markup, restrained scroll reveals and unmistakable typographic hierarchy.',
     features: [
-      'Alternating obsidian dark & platinum off-white sections',
-      'Route-level code splitting & lazy-loaded assets',
-      'Masked typographic reveals & subtle scroll storytelling',
-      'Accessible keyboard navigation & reduced-motion support',
-      'SEO-ready metadata, Open Graph & static deployment',
+      'Responsive editorial grid from 320px phones to ultrawide monitors',
+      'Semantic HTML structure & SEO metadata ready for indexing',
+      'Subtle curtain image reveals with reduced-motion fallback',
+      'Focused single-column storytelling & clear inquiry path',
+      'Zero heavy runtime dependencies or third-party bloat',
     ],
     userExperience:
-      'Uncluttered pacing, generous negative space and decisive visual hierarchy that guides visitors naturally toward action.',
+      'Uncluttered pacing, decisive contrast and calm breathing room that guide visitors smoothly from brand story to action.',
     developmentApproach:
-      'Modular TypeScript architecture compiled with Vite, optimized Tailwind CSS tokens and Framer Motion / GSAP transitions.',
-    technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP'],
+      'Modular TypeScript components compiled with Vite, optimized Tailwind CSS tokens and lightweight Framer Motion transitions.',
+    technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     imageUrl: '/images/project-editorial-desktop.jpg',
-    imageAlt: 'Concept preview of Editorial Digital Flagship website displayed on a frameless studio monitor',
+    imageAlt: 'Editorial Digital Flagship website concept shown on a frameless studio monitor',
     mockupVariant: 'desktop-editorial',
+  },
+  {
+    id: 'studio-archive-webapp',
+    slug: 'synced-studio-web-platform',
+    index: '02',
+    name: 'Synced Studio Web Platform',
+    category: 'Interactive Web Application',
+    filterCategories: ['Web Applications'],
+    status: 'Concept Project',
+    isConcept: true,
+    tagline:
+      'Browser-native collaborative workspace adapting fluidly across desktop, tablet and phone screens.',
+    overview:
+      'An interactive web application concept illustrating how content archives, client reviews and multi-device publishing stay synchronized inside one unified browser workspace.',
+    requirement:
+      'Provide a single responsive web platform where teams manage visual catalogs, publish structured updates and review feedback from any screen size.',
+    problemStatement:
+      'Teams frequently maintain separate desktop tools and stripped-down mobile views, causing broken layouts, version drift and slow publishing cycles.',
+    proposedSolution:
+      'A unified responsive web app built on shared layout tokens, structured state management, instant filtering and real-time preview synchronization across viewports.',
+    features: [
+      'Synchronized desktop, tablet and mobile preview modes',
+      'Structured archive browsing with instant search & tags',
+      'Authenticated client review & feedback threads',
+      'Reusable design token & component library',
+      'Clean API abstraction prepared for cloud persistence',
+    ],
+    userExperience:
+      'Consistent ergonomics across wide studio displays, handheld tablets and phones — zero jarring switches or hidden controls.',
+    developmentApproach:
+      'React and Next.js-compatible component architecture backed by TypeScript contracts and modular REST/serverless endpoints.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'REST APIs', 'PostgreSQL'],
+    imageUrl: '/images/svc-website-devices.jpg',
+    imageAlt: 'Synced Studio Web Platform running simultaneously across monitor, tablet and smartphone',
+    mockupVariant: 'webapp-suite',
+  },
+  {
+    id: 'field-companion-mobile',
+    slug: 'field-companion-mobile-suite',
+    index: '03',
+    name: 'Field Companion Mobile Suite',
+    category: 'Cross-Platform Mobile Application',
+    filterCategories: ['Mobile Applications'],
+    status: 'Concept Project',
+    isConcept: true,
+    tagline:
+      'Thumb-first mobile application designed for rapid daily check-ins, tracking and offline clarity.',
+    overview:
+      'A cross-platform mobile design concept focused on ergonomic one-handed navigation, clear card hierarchy and dependable screen transitions for teams working on the move.',
+    requirement:
+      'Enable everyday mobile users to inspect status summaries, complete checklists and receive timely updates quickly without desktop-style clutter.',
+    problemStatement:
+      'Squeezing complex desktop portals onto smartphones produces tiny tap targets, nested menus and slow interactions that fail in real-world use.',
+    proposedSolution:
+      'A focused three-screen mobile architecture pairing bottom-tab navigation, crisp glanceable summary cards, swipeable checklists and offline-ready local caching.',
+    features: [
+      'Single codebase targeting both Android and iOS devices',
+      'Ergonomic bottom-tab bar & thumb-zone primary controls',
+      'Glanceable overview cards with clean grayscale charts',
+      'Offline-aware task caching & graceful sync retries',
+      'Push notification readiness & biometric-safe auth pattern',
+    ],
+    userExperience:
+      'High-legibility typography, crisp touch feedback and minimal taps per task so essential actions finish in seconds.',
+    developmentApproach:
+      'Flutter cross-platform UI engineered against structured API schemas with dedicated state management and responsive scaling.',
+    technologies: ['Flutter', 'Dart', 'TypeScript', 'Node.js', 'REST APIs'],
+    imageUrl: '/images/svc-mobile-trio.jpg',
+    imageAlt: 'Field Companion Mobile Suite displayed on three suspended matte-titanium smartphones',
+    mockupVariant: 'mobile-trio',
+  },
+  {
+    id: 'intelligent-document-flow',
+    slug: 'intelligent-document-flow',
+    index: '04',
+    name: 'Intelligent Document Flow',
+    category: 'AI & Workflow Automation',
+    filterCategories: ['AI & Automation'],
+    status: 'Internal Prototype',
+    isConcept: true,
+    tagline:
+      'Human-in-the-loop document parsing and automated routing pipeline built for trust and control.',
+    overview:
+      'An internal prototype exploring how AI-assisted extraction accelerates repetitive intake triage while keeping human reviewers explicitly in charge of every final approval.',
+    requirement:
+      'Extract structured fields from incoming plain-language briefs and route verified records through repeatable approval steps without opaque black-box decisions.',
+    problemStatement:
+      'Manual triage of unstructured requests consumes hours every week, yet unverified fully automated pipelines risk silent errors and lost accountability.',
+    proposedSolution:
+      'A dual-stage workflow pairing server-side parsing and confidence flags with side-by-side human verification, explicit Approve/Flag actions and audit logs.',
+    features: [
+      'Automated field extraction from plain-language submissions',
+      'Side-by-side source highlight verification before approval',
+      'Explicit human Approve / Flag review gates',
+      'Automated downstream routing & archival stages',
+      'Server-side secret handling — zero exposed API keys',
+    ],
+    userExperience:
+      'Calm binary decision controls, transparent visual flow states (Ingest → Analyze → Approve → Archive) and zero confusing jargon.',
+    developmentApproach:
+      'Serverless Edge Function orchestration connecting structured validation rules, optional AI extraction providers and auditable PostgreSQL state transitions.',
+    technologies: ['Python', 'TypeScript', 'Supabase Edge', 'PostgreSQL', 'REST APIs'],
+    imageUrl: '/images/project-ai-mobile.jpg',
+    imageAlt: 'Intelligent Document Flow AI review and workflow automation prototype on two matte-black phones',
+    mockupVariant: 'mobile-ai',
+  },
+  {
+    id: 'operations-command',
+    slug: 'operations-command-architecture',
+    index: '05',
+    name: 'Operations Command Architecture',
+    category: 'Custom Software & Management System',
+    filterCategories: ['Custom Software'],
+    status: 'Concept Project',
+    isConcept: true,
+    tagline:
+      'Purpose-built internal operations console replacing fragmented spreadsheets and manual handoffs.',
+    overview:
+      'An original custom software blueprint showing how multi-team records, role-based permissions, status pipelines and reporting exports unify inside one disciplined workspace.',
+    requirement:
+      'Consolidate scattered operational trackers, ownership logs and approval threads into a single tailored platform built around specific internal rules.',
+    problemStatement:
+      'Growing organizations lose time and clarity across disconnected spreadsheets, email chains and ad-hoc chat messages with no single source of truth.',
+    proposedSolution:
+      'A modular operational console with strict Row Level Security, filterable record queues, founder/owner assignment, private internal notes and instant CSV/PDF export.',
+    features: [
+      'Filterable operational queue & multi-stage status pipeline',
+      'Role-based access control & server-enforced RLS policies',
+      'Slide-over detail drawer with private internal notes',
+      'Activity timestamps & structured owner assignment',
+      'One-click CSV and print-ready PDF brief exports',
+    ],
+    userExperience:
+      'High-contrast monochromatic hierarchy so bottlenecks, ownership and next steps scan effortlessly without visual clutter.',
+    developmentApproach:
+      'Component-driven TypeScript frontend engineered directly atop normalized relational PostgreSQL schemas and strict access policies.',
+    technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase RLS'],
+    imageUrl: '/images/project-ops-laptop.jpg',
+    imageAlt: 'Operations Command Architecture custom software dashboard on a matte-black laptop over a dark monolith',
+    mockupVariant: 'laptop-ops',
   },
 ];
 

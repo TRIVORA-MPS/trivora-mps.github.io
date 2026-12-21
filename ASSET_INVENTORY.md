@@ -11,12 +11,12 @@ Shared brand identifiers (`TrivoraMark.tsx`, `favicon.svg`) are intentionally re
 | `home-chrome-ribbon.jpg` | Home (`/`) | Philosophy Interlude | Mirror-polished sweeping liquid chrome ribbon | 16:9 | Curtain reveal + scroll parallax | Generated studio 3D render |
 | `about-atrium.jpg` | About (`/about`) | Hero | Leica monochrome brutalist concrete & brushed-steel atrium | 16:9 | Curtain clip-path reveal + parallax | Generated studio photo |
 | `about-concrete-monolith.jpg` | About (`/about`) | Mission & Vision Interlude | Two raw concrete walls opening onto silver daylight | 16:9 | Curtain reveal + parallax | Generated studio photo |
-| `svc-website-devices.jpg` | Services (`/services`) | Website Development stage | Monitor, tablet & phone lineup on pale stone plinth | 16:9 | Interactive 3D tilt stage | Generated studio photo |
-| `svc-mobile-trio.jpg` | Services (`/services`) | Mobile Apps stage | Three floating matte-titanium smartphones | 16:9 | Floating depth tilt stage | Generated studio photo |
 | `process-define-titanium.jpg` | Process (`/process`) | Stage 02 — Define | Machined titanium stepped geometric blocks | 16:9 | Smooth crossfade inside sticky stage | Generated studio photo |
-| `project-ops-laptop.jpg` | Projects (`/projects`) | Concept 01 — Operations Command | Matte-black laptop on dark monolith pedestal | 16:9 | Hover perspective + detail link | Generated studio photo |
-| `project-ai-mobile.jpg` | Projects (`/projects`) | Concept 02 — Intelligent Document Flow | Dual matte-black smartphones on basalt slab | 16:9 | Hover perspective + detail link | Generated studio photo |
-| `project-editorial-desktop.jpg` | Projects (`/projects`) | Concept 03 — Editorial Digital Flagship | Frameless studio monitor with monochrome website | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `project-editorial-desktop.jpg` | Projects (`/projects` · `Websites`) | Concept 01 — Editorial Digital Flagship | Frameless studio monitor with monochrome website | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `svc-website-devices.jpg` | Projects (`/projects` · `Web Applications`) | Concept 02 — Synced Studio Web Platform | Monitor, tablet & phone lineup on pale stone plinth | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `svc-mobile-trio.jpg` | Projects (`/projects` · `Mobile Applications`) | Concept 03 — Field Companion Mobile Suite | Three floating matte-titanium smartphones | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `project-ai-mobile.jpg` | Projects (`/projects` · `AI & Automation`) | Concept 04 — Intelligent Document Flow | Dual matte-black smartphones on basalt slab | 16:9 | Hover perspective + detail link | Generated studio photo |
+| `project-ops-laptop.jpg` | Projects (`/projects` · `Custom Software`) | Concept 05 — Operations Command Architecture | Matte-black laptop on dark monolith pedestal | 16:9 | Hover perspective + detail link | Generated studio photo |
 
 ## Exclusive Interactive Motion & SVG Compositions (`src/components/`)
 
