@@ -1,33 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRIVORA — Your Vision. Our Engineering.</title>
+    <meta
+      name="description"
+      content="TRIVORA is an independent technology and software development studio transforming client requirements, business challenges and ambitious ideas into tailored digital products."
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://trivora-mps.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRIVORA</title>
-    <style>
-        body {
-            background: #080808;
-            color: white;
-            font-family: Arial, sans-serif;
-            display: grid;
-            place-content: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        h1 {
-            font-size: clamp(40px, 10vw, 80px);
-            letter-spacing: 12px;
-        }
-        p {
-            color: #aaa;
-        }
-    </style>
-</head>
-<body>
-    <h1>TRIVORA</h1>
-    <p>Innovation Begins Here.</p>
-    <p>Something extraordinary is coming.</p>
-</body>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TRIVORA" />
+    <meta property="og:title" content="TRIVORA — Your Vision. Our Engineering." />
+    <meta
+      property="og:description"
+      content="We turn ambitious ideas into exceptional digital experiences. Custom software, web applications, mobile apps, AI solutions, and thoughtful UI/UX design."
+    />
+    <meta property="og:url" content="https://trivora-mps.github.io/" />
+    <meta property="og:image" content="https://trivora-mps.github.io/og-image.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TRIVORA — Your Vision. Our Engineering." />
+    <meta
+      name="twitter:description"
+      content="Innovation Begins Here. Tailored digital engineering built around your unique requirements."
+    />
+    <meta name="twitter:image" content="https://trivora-mps.github.io/og-image.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "TRIVORA",
+        "url": "https://trivora-mps.github.io/",
+        "slogan": "Your Vision. Our Engineering.",
+        "description": "Independent technology and software development studio specializing in custom digital solutions tailored to individual client requirements.",
+        "founder": [
+          { "@type": "Person", "name": "Shri Nithish" },
+          { "@type": "Person", "name": "Pavinesh" },
+          { "@type": "Person", "name": "Murasoli" }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#080808] text-white antialiased selection:bg-white selection:text-[#080808]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
