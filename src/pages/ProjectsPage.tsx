@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROJECT_FILTERS, type ProjectCategoryFilter } from '../data/projects';
 import { Reveal, EDITORIAL_EASE } from '../components/Reveal';
+import { CurtainImage, InteractiveTiltStage } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ProjectsPage() {
@@ -88,12 +89,13 @@ export default function ProjectsPage() {
                         idx % 2 === 1 ? 'lg:order-2' : ''
                       }`}
                     >
-                      <img
-                        src={project.imageUrl}
-                        alt={project.imageAlt || project.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
-                      />
+                      <InteractiveTiltStage className="w-full h-full" intensity={3.5}>
+                        <CurtainImage
+                          src={project.imageUrl || '/images/project-ops-laptop.jpg'}
+                          alt={project.imageAlt || project.name}
+                          containerClassName="w-full h-full"
+                        />
+                      </InteractiveTiltStage>
                       <span className="absolute top-4 left-4 px-3 py-1 bg-[#050505]/85 backdrop-blur border border-white/15 font-mono text-[10px] tracking-[0.16em] uppercase text-[#E4E4E7]">
                         {project.status}
                       </span>

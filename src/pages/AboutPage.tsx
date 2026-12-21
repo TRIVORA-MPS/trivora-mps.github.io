@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { CORE_VALUES } from '../data/principles';
 import { FOUNDERS } from '../data/founders';
 import { Reveal } from '../components/Reveal';
+import { CurtainImage, MaskLineReveal, ScrollParallaxFrame } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 function MetallicConvergenceArtwork() {
@@ -116,10 +117,11 @@ export default function AboutPage() {
         {/* Full-bleed monochrome architectural photograph */}
         <Reveal delay={0.12} className="mt-14 sm:mt-20">
           <div className="aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden border border-[#1E1E1E] bg-[#0D0D0D]">
-            <img
+            <CurtainImage
               src="/images/about-atrium.jpg"
               alt="Monochromatic architectural atrium representing clarity and engineering discipline"
-              className="w-full h-full object-cover"
+              containerClassName="w-full h-full"
+              loading="eager"
             />
           </div>
         </Reveal>
@@ -128,59 +130,58 @@ export default function AboutPage() {
       {/* Platinum light contrast story band */}
       <section className="surface-light py-24 sm:py-32">
         <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <div className="lg:col-span-7">
               <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#52525B] mb-5">
-                Founding Philosophy
+                Vision &amp; Mission
               </p>
               <h2
-                className="font-display font-semibold tracking-[-0.03em] leading-[1.06] text-[#080808]"
-                style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
+                className="font-display font-semibold tracking-[-0.032em] leading-[1.03] text-[#080808]"
+                style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4rem)' }}
               >
-                Meaningful technology begins with understanding people.
+                <MaskLineReveal>Meaningful software begins</MaskLineReveal>
+                <MaskLineReveal delay={0.08} className="text-[#71717A]">
+                  with understanding people.
+                </MaskLineReveal>
               </h2>
-            </Reveal>
+            </div>
 
-            <Reveal className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#3F3F46] leading-relaxed" delay={0.08}>
-              <p>
-                TRIVORA was founded with a straightforward conviction: software should adapt to
-                your vision, workflows and goals — not force you to compromise around generic
-                templates.
-              </p>
-              <p>
-                We bring together design sensibility, problem-solving and practical engineering to
-                transform early concepts and complex requirements into digital products with clear
-                purpose and dependable architecture.
-              </p>
-              <p>
-                Rather than inflating claims or selling one-size-fits-all packages, we build trust
-                through honest scoping, crisp craftsmanship and direct founder involvement from
-                discovery through delivery.
-              </p>
-            </Reveal>
+            <div className="lg:col-span-5 text-base sm:text-lg text-[#3F3F46] leading-relaxed">
+              We craft custom digital products shaped by real requirements — never generic
+              templates or inflated claims.
+            </div>
           </div>
 
-          <div className="mt-20 pt-14 border-t border-[#D4D4D8] grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
-            <Reveal>
-              <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
-                Our Vision
+          <div className="mt-16 pt-12 border-t border-[#D4D4D8] grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div>
+              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
+                Vision
               </p>
               <p className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#080808] leading-snug">
-                To create meaningful digital solutions that empower people and businesses to turn
-                their ideas into reality.
+                Empower ambitious ideas to become lasting digital products.
               </p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
-                Our Mission
+            </div>
+            <div>
+              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#52525B] mb-3">
+                Mission
               </p>
               <p className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#080808] leading-snug">
-                To understand every client’s unique requirements and deliver thoughtful, reliable
-                and purpose-built technology solutions.
+                Engineer thoughtful, reliable software around each client’s needs.
               </p>
-            </Reveal>
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* Exclusive brutalist concrete architectural interlude */}
+      <section className="bg-[#050505]">
+        <ScrollParallaxFrame distance={32} className="aspect-[16/8] sm:aspect-[21/9] w-full">
+          <CurtainImage
+            src="/images/about-concrete-monolith.jpg"
+            alt="Sculptural monochrome concrete walls framing pure silver daylight"
+            containerClassName="w-full h-[116%] -mt-[4%]"
+          />
+        </ScrollParallaxFrame>
       </section>
 
       {/* Convergence artwork + core values */}
@@ -188,6 +189,9 @@ export default function AboutPage() {
         <div className="section-container grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
           <Reveal className="lg:col-span-6">
             <MetallicConvergenceArtwork />
+            <p className="mt-5 text-center font-display text-lg text-[#D4D4D8]">
+              Three independent perspectives. One shared vision.
+            </p>
           </Reveal>
 
           <div className="lg:col-span-6 space-y-8">

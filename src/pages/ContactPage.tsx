@@ -7,6 +7,7 @@ import { FAQ_ITEMS } from '../data/faq';
 import { submitGeneralContact } from '../lib/inquiryApi';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Reveal, EDITORIAL_EASE } from '../components/Reveal';
+import { ContactVisual } from '../components/ContactVisual';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ContactPage() {
@@ -76,9 +77,11 @@ export default function ContactPage() {
                 <span className="text-[#71717A]">with a conversation.</span>
               </h1>
               <p className="mt-6 text-base text-[#A1A1AA] leading-relaxed">
-                Have a question, collaboration idea or early inquiry? Send a note here — or jump
-                straight into our dedicated 7-step project requirement portal.
+                Start a conversation — or share full specs inside our 7-step project portal.
               </p>
+              <div className="mt-8">
+                <ContactVisual />
+              </div>
             </Reveal>
 
             <Reveal delay={0.08} className="space-y-6 pt-8 border-t border-[#1E1E1E]">

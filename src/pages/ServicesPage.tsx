@@ -1,164 +1,171 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data/services';
-import { ServiceIcon } from '../components/ServiceIcon';
-import { Reveal } from '../components/Reveal';
+import { ServiceVisualStage } from '../components/ServiceVisualStage';
+import { EDITORIAL_EASE, MaskLineReveal } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const PREVIEW_IMAGES: Record<string, string> = {
-  software: '/images/project-ops-laptop.jpg',
-  website: '/images/project-editorial-desktop.jpg',
-  webapp: '/images/project-ops-laptop.jpg',
-  mobile: '/images/project-ai-mobile.jpg',
-  ai: '/images/project-ai-mobile.jpg',
-  uiux: '/images/project-editorial-desktop.jpg',
-  management: '/images/project-ops-laptop.jpg',
-  mvp: '/images/hero-sculpture.jpg',
-};
-
+/**
+ * V3 Interactive Services Explorer:
+ * Desktop: large service index on the left, live transforming visual stage on the right.
+ * Mobile: touch-friendly accordion/selector revealing each service's exclusive visual state.
+ */
 export default function ServicesPage() {
   usePageMeta({
-    title: 'Services — TRIVORA | Engineering solutions. Creating possibilities.',
+    title: 'Services — TRIVORA | Interactive Explorer',
     description:
-      'Explore TRIVORA’s custom software, website, web app, mobile app, AI & automation, UI/UX design, business management systems and MVP development capabilities.',
+      'Explore TRIVORA’s 8 custom engineering and design capabilities through an interactive visual stage.',
   });
 
+  const [activeId, setActiveId] = useState(SERVICES[1].id); // Default to Website Development exclusive showcase
+  const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
+
   return (
-    <div className="bg-[#050505] pt-28">
-      {/* Header */}
-      <section className="section-container py-16 sm:py-24 border-b border-[#1A1A1A]">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-6">
-            Our Services
-          </p>
+    <div className="bg-[#050505] pt-28 min-h-screen">
+      {/* Compact Header */}
+      <section className="section-container py-14 sm:py-20 border-b border-[#1A1A1A]">
+        <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-5">
+          Capabilities
+        </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <h1
-            className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white max-w-5xl"
-            style={{ fontSize: 'clamp(2.5rem, 6.4vw, 5.75rem)' }}
+            className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white"
+            style={{ fontSize: 'clamp(2.5rem, 6vw, 5.25rem)' }}
           >
-            Engineering solutions.
-            <br />
-            <span className="text-[#71717A]">Creating possibilities.</span>
+            <MaskLineReveal immediate>Designed with purpose.</MaskLineReveal>
+            <MaskLineReveal immediate delay={0.1} className="text-[#71717A]">
+              Engineered for what matters.
+            </MaskLineReveal>
           </h1>
-          <p className="mt-7 max-w-2xl text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-            Every capability below is shaped directly around your requirements. Select any service
-            to explore typical features, engineering approach and relevant project concepts.
+          <p className="text-sm sm:text-base text-[#A1A1AA] max-w-xs leading-relaxed">
+            Select any discipline to preview how we shape custom products.
           </p>
-        </Reveal>
+        </div>
       </section>
 
-      {/* Alternating editorial service sections */}
-      <section className="divide-y divide-[#1A1A1A]">
-        {SERVICES.map((service, idx) => {
-          const isLight = idx === 2 || idx === 6;
-          return (
-            <div
-              key={service.id}
-              className={isLight ? 'surface-light py-20 sm:py-28' : 'bg-[#080808] py-20 sm:py-28'}
-            >
-              <div className="section-container">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  <Reveal
-                    className={`lg:col-span-6 space-y-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}
+      {/* Interactive Split Explorer */}
+      <section className="section-container py-14 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Service Index */}
+          <div className="lg:col-span-5 divide-y divide-[#1A1A1A] border-t border-b border-[#1A1A1A]">
+            {SERVICES.map((service) => {
+              const isActive = service.id === activeService.id;
+              return (
+                <div key={service.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => {
+                      if (window.innerWidth >= 1024) setActiveId(service.id);
+                    }}
+                    onFocus={() => setActiveId(service.id)}
+                    onClick={() => setActiveId(service.id)}
+                    aria-pressed={isActive}
+                    className={`w-full text-left py-5 sm:py-6 flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                      isActive ? 'pl-3 text-white' : 'text-[#71717A] hover:text-[#D4D4D8]'
+                    }`}
                   >
-                    <div className="flex items-center gap-4">
-                      <span
-                        className={`font-mono text-xs ${
-                          isLight ? 'text-[#52525B]' : 'text-[#71717A]'
-                        }`}
-                      >
-                        {service.index}
-                      </span>
-                      <span
-                        className={`inline-flex items-center justify-center w-10 h-10 border ${
-                          isLight
-                            ? 'border-[#D4D4D8] text-[#080808]'
-                            : 'border-[#262626] text-white'
-                        }`}
-                      >
-                        <ServiceIcon id={service.icon} className="w-4 h-4" />
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-[11px]">{service.index}</span>
+                      <span className="font-display text-xl sm:text-2xl font-medium tracking-[-0.02em]">
+                        {service.shortTitle}
                       </span>
                     </div>
-
-                    <h2
-                      className={`font-display font-semibold tracking-[-0.03em] leading-[1.06] ${
-                        isLight ? 'text-[#080808]' : 'text-white'
+                    <span
+                      className={`h-px transition-all duration-300 ${
+                        isActive ? 'w-8 bg-white' : 'w-3 bg-[#2E2E2E]'
                       }`}
-                      style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3.1rem)' }}
-                    >
-                      {service.title}
-                    </h2>
+                      aria-hidden="true"
+                    />
+                  </button>
 
-                    <p
-                      className={`text-base sm:text-[17px] leading-relaxed max-w-xl ${
-                        isLight ? 'text-[#3F3F46]' : 'text-[#A1A1AA]'
-                      }`}
-                    >
-                      {service.heroLead}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {service.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className={`px-3 py-1 border font-mono text-[11px] ${
-                            isLight
-                              ? 'border-[#D4D4D8] text-[#3F3F46] bg-white'
-                              : 'border-[#262626] text-[#A1A1AA] bg-[#111111]'
-                          }`}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-3 flex flex-wrap gap-3">
-                      <Link
-                        to={`/services/${service.slug}`}
-                        className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-medium transition-colors ${
-                          isLight
-                            ? 'bg-[#080808] text-white hover:bg-[#27272A]'
-                            : 'bg-white text-[#050505] hover:bg-[#E4E4E7]'
-                        }`}
+                  {/* Mobile inline expandable visual stage */}
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                        className="lg:hidden overflow-hidden pb-6 space-y-4"
                       >
-                        <span>Explore Service</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                      <Link
-                        to={`/start-project?service=${service.slug}`}
-                        className={`inline-flex items-center gap-2 border px-6 py-3 text-sm transition-colors ${
-                          isLight
-                            ? 'border-[#080808]/30 text-[#080808] hover:border-[#080808]'
-                            : 'border-[#3A3A3A] text-white hover:border-white'
-                        }`}
-                      >
-                        <span>Start a Project</span>
-                      </Link>
-                    </div>
-                  </Reveal>
-
-                  <Reveal
-                    delay={0.08}
-                    className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}
-                  >
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className={`group block aspect-[16/10] overflow-hidden border ${
-                        isLight ? 'border-[#D4D4D8] bg-[#111111]' : 'border-[#262626] bg-[#111111]'
-                      }`}
-                    >
-                      <img
-                        src={PREVIEW_IMAGES[service.previewVariant] || '/images/hero-sculpture.jpg'}
-                        alt={`${service.title} preview`}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      />
-                    </Link>
-                  </Reveal>
+                        <div className="aspect-[16/10] w-full overflow-hidden border border-[#262626]">
+                          <ServiceVisualStage service={service} />
+                        </div>
+                        <p className="text-sm text-[#A1A1AA] leading-relaxed">
+                          {service.shortDescription}
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                          <Link
+                            to={`/services/${service.slug}`}
+                            className="inline-flex items-center gap-1.5 bg-white text-[#050505] px-5 py-2.5 text-xs font-medium"
+                          >
+                            <span>Explore Service</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                          <Link
+                            to={`/start-project?service=${service.slug}`}
+                            className="inline-flex items-center gap-1.5 border border-[#3F3F46] text-white px-5 py-2.5 text-xs"
+                          >
+                            <span>Start a Project</span>
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </div>
+              );
+            })}
+          </div>
+
+          {/* Right: Sticky Desktop Cinematic Stage */}
+          <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-28 space-y-6">
+            <div className="aspect-[16/10] w-full border border-[#262626] bg-[#0B0B0B] overflow-hidden relative">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
+                  className="w-full h-full"
+                >
+                  <ServiceVisualStage service={activeService} />
+                </motion.div>
+              </AnimatePresence>
             </div>
-          );
-        })}
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`meta-${activeService.id}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                className="flex items-start justify-between gap-8 pt-2"
+              >
+                <div className="max-w-xl">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#71717A]">
+                    {activeService.index} · {activeService.title}
+                  </span>
+                  <p className="mt-2 text-base text-[#D4D4D8] leading-relaxed">
+                    {activeService.tagline}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <Link
+                    to={`/services/${activeService.slug}`}
+                    className="inline-flex items-center gap-2 bg-white text-[#050505] hover:bg-[#E4E4E7] px-6 py-3 text-sm font-medium transition-colors"
+                  >
+                    <span>Explore Service</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </section>
     </div>
   );

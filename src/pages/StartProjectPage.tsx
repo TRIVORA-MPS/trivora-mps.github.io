@@ -30,8 +30,11 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import { submitProjectInquiry, type ProjectInquiryPayload } from '../lib/inquiryApi';
 import { buildBriefPlainText, openPrintableBriefPdf } from '../lib/pdfExport';
 import { TrivoraMark } from '../components/TrivoraMark';
+import { StyleMiniPreview } from '../components/StyleMiniPreview';
 import { EDITORIAL_EASE } from '../components/Reveal';
 import { usePageMeta } from '../hooks/usePageMeta';
+
+const DRAFT_KEY = 'trivora_portal_draft_v3';
 
 const STEP_META = [
   { num: '01', title: 'Client Information', hint: 'Who should we reach out to once we review your requirements?' },
@@ -94,7 +97,28 @@ export default function StartProjectPage() {
 
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<ProjectInquiryPayload>(INITIAL_DATA);
+  const [form, setForm] = useState<ProjectInquiryPayload>(() => {
+    try {
+      const saved = sessionStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Partial<ProjectInquiryPayload>;
+        return { ...INITIAL_DATA, ...parsed, idempotencyKey: createIdempotencyKey() };
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return INITIAL_DATA;
+  });
+
+  // Session-based draft preservation (cleared automatically on confirmed submit)
+  useEffect(() => {
+    try {
+      const { privacyConsent: _p, websiteHoneypot: _h, ...safeDraft } = form;
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(safeDraft));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [form]);
   const [attachments, setAttachments] = useState<File[]>([]);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'unconfigured' | 'error'>('idle');
@@ -278,6 +302,13 @@ export default function StartProjectPage() {
     setSubmitState(result.status);
     setSubmitFeedback(result.message);
     if (result.referenceId) setReferenceId(result.referenceId);
+    if (result.status === 'success') {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+    }
   };
 
   const handleCopyBrief = async () => {
@@ -721,24 +752,9 @@ export default function StartProjectPage() {
                                 selected ? 'border-white bg-[#141414]' : 'border-[#222222] bg-[#0B0B0B] hover:border-[#52525B]'
                               }`}
                             >
-                              {/* Miniature visual preview swatch */}
-                              <div
-                                className="h-14 w-full mb-2.5 p-2 flex flex-col justify-between border border-white/10"
-                                style={{ backgroundColor: style.previewBg }}
-                              >
-                                <div className="flex gap-1">
-                                  {style.palette.map((c) => (
-                                    <span
-                                      key={c}
-                                      className="w-2.5 h-2.5 rounded-full border border-white/20"
-                                      style={{ backgroundColor: c }}
-                                    />
-                                  ))}
-                                </div>
-                                <div className="space-y-1">
-                                  <div className="h-1.5 w-3/4" style={{ backgroundColor: style.previewInk }} />
-                                  <div className="h-1 w-1/2" style={{ backgroundColor: style.previewAccent }} />
-                                </div>
+                              {/* Distinct miniature website layout composition */}
+                              <div className="mb-2.5">
+                                <StyleMiniPreview styleId={style.id} />
                               </div>
                               <div className="flex items-center justify-between gap-1">
                                 <span className="font-display text-xs font-medium text-white">{style.label}</span>
