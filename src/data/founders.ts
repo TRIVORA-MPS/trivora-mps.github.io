@@ -27,7 +27,7 @@ export const FOUNDERS: Founder[] = [
     initials: 'SN',
     role: 'Co-Founder',
     company: 'TRIVORA',
-    photoUrl: '/images/founder-shri-nithish.jpg',
+    photoUrl: '/images/founder-shri-nithish-20261222.jpg',
     photoAlt: 'Portrait of Shri Nithish, Co-Founder of TRIVORA',
     bio: 'Co-founder of TRIVORA whose public work includes e-commerce experiences and a React-based movie discovery app.',
     interests: [],
