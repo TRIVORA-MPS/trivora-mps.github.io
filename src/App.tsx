@@ -1,127 +1,195 @@
-import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import type { InquiryProjectType } from './data/services';
-import type { ProjectItem } from './data/projects';
-import type { LegalDocType } from './data/legal';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { IntroSplash } from './components/IntroSplash';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
-import { LegalModal } from './components/LegalModal';
-import { HeroSection } from './sections/HeroSection';
-import { PhilosophySection } from './sections/PhilosophySection';
-import { ServicesSection } from './sections/ServicesSection';
-import { RequirementsSection } from './sections/RequirementsSection';
-import { ProcessSection } from './sections/ProcessSection';
-import { ProjectsSection } from './sections/ProjectsSection';
-import { TechnologySection } from './sections/TechnologySection';
-import { AboutSection } from './sections/AboutSection';
-import { FoundersSection } from './sections/FoundersSection';
-import { WhyTrivoraSection } from './sections/WhyTrivoraSection';
-import { InquirySection, type InquiryPrefill } from './sections/InquirySection';
-import { FaqSection } from './sections/FaqSection';
-import { FinalCtaSection } from './sections/FinalCtaSection';
+import { PageTransition } from './components/PageTransition';
 
-function scrollToContact() {
-  const el = document.getElementById('contact');
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else {
-    window.location.hash = '#contact';
-  }
+// Route-level code splitting for fast initial load
+const HomePage = lazy(() => import('./pages/HomePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const ProcessPage = lazy(() => import('./pages/ProcessPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const FoundersPage = lazy(() => import('./pages/FoundersPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const StartProjectPage = lazy(() => import('./pages/StartProjectPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function RouteLoader() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#050505]">
+      <span className="h-px w-16 bg-gradient-to-r from-transparent via-white to-transparent animate-pulse" />
+    </div>
+  );
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  // Restore scroll to top on route navigation
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            <PageTransition>
+              <HomePage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <PageTransition>
+              <AboutPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/services"
+          element={
+            <PageTransition>
+              <ServicesPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/services/:slug"
+          element={
+            <PageTransition>
+              <ServiceDetailPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/process"
+          element={
+            <PageTransition>
+              <ProcessPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/projects"
+          element={
+            <PageTransition>
+              <ProjectsPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/projects/:slug"
+          element={
+            <PageTransition>
+              <ProjectDetailPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/founders"
+          element={
+            <PageTransition>
+              <FoundersPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/contact"
+          element={
+            <PageTransition>
+              <ContactPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/start-project"
+          element={
+            <PageTransition>
+              <StartProjectPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/privacy"
+          element={
+            <PageTransition>
+              <LegalPage docType="privacy" />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/terms"
+          element={
+            <PageTransition>
+              <LegalPage docType="terms" />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <PageTransition>
+              <AdminDashboardPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <PageTransition>
+              <NotFoundPage />
+            </PageTransition>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  );
 }
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null);
-  const [inquiryPrefill, setInquiryPrefill] = useState<InquiryPrefill | null>(null);
+  const [, setIntroDone] = useState(false);
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
   }, []);
 
-  // Support direct deep-linking to section anchors (e.g., /#services, /#founders, /#contact)
-  useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (!hash) return;
-    const timer = window.setTimeout(() => {
-      const target = document.getElementById(hash);
-      if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-      }
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const handleStartProject = useCallback(() => {
-    scrollToContact();
-  }, []);
-
-  const handlePrefillInquiry = useCallback((projectType: InquiryProjectType, note: string) => {
-    setInquiryPrefill({
-      projectType,
-      note,
-      timestamp: Date.now(),
-    });
-    scrollToContact();
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#080808] text-white overflow-x-clip">
-        {/* Skip link for keyboard navigation */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-white focus:text-[#080808] focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
-        >
-          Skip to main content
-        </a>
+      <HashRouter>
+        <div className="relative min-h-screen bg-[#050505] text-white overflow-x-clip flex flex-col">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[130] focus:bg-white focus:text-[#050505] focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+          >
+            Skip to main content
+          </a>
 
-        {/* Ultra-subtle matte grain texture */}
-        <div className="grain-overlay" aria-hidden="true" />
+          <div className="grain-overlay" aria-hidden="true" />
+          <IntroSplash onComplete={handleIntroComplete} />
+          <ScrollProgress />
+          <Navbar />
 
-        {/* Cinematic opening introduction (plays once per session, <2s) */}
-        <IntroSplash onComplete={handleIntroComplete} />
+          <main id="main-content" className="flex-1">
+            <Suspense fallback={<RouteLoader />}>
+              <AnimatedRoutes />
+            </Suspense>
+          </main>
 
-        {/* Top hairline scroll progress */}
-        <ScrollProgress />
-
-        {/* Primary navigation */}
-        <Navbar onStartProject={handleStartProject} />
-
-        {/* Main page narrative */}
-        <main id="main-content">
-          <HeroSection ready={introDone} onStartProject={handleStartProject} />
-          <PhilosophySection />
-          <ServicesSection onSelectServiceInquiry={handlePrefillInquiry} />
-          <RequirementsSection onConfigureInquiry={handlePrefillInquiry} />
-          <ProcessSection />
-          <ProjectsSection
-            onSelectProject={setSelectedProject}
-            onStartProject={handleStartProject}
-          />
-          <TechnologySection />
-          <AboutSection />
-          <FoundersSection />
-          <WhyTrivoraSection />
-          <InquirySection prefill={inquiryPrefill} />
-          <FaqSection />
-          <FinalCtaSection onStartConversation={handleStartProject} />
-        </main>
-
-        <Footer onOpenLegal={setLegalDoc} />
-
-        {/* Interactive detail modals */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onStartSimilar={handleStartProject}
-        />
-        <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
-      </div>
+          <Footer />
+        </div>
+      </HashRouter>
     </MotionConfig>
   );
 }

@@ -35,6 +35,11 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_INQUIRY_FUNCTION_NAME: ${{ vars.VITE_INQUIRY_FUNCTION_NAME || 'submit-inquiry' }}
+          VITE_ENABLE_ATTACHMENTS: ${{ vars.VITE_ENABLE_ATTACHMENTS || 'false' }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,10 +1,3 @@
-/**
- * Centralized site configuration for TRIVORA.
- * Update contact details, social URLs, custom domain status, and inquiry endpoint here.
- * Leave optional contact/social fields as empty strings until officially verified —
- * the UI automatically hides unconfigured entries instead of displaying placeholders or fake links.
- */
-
 export interface SocialLink {
   id: string;
   label: string;
@@ -18,15 +11,14 @@ export const SITE_CONFIG = {
   githubRepoUrl: 'https://github.com/TRIVORA-MPS/trivora-mps.github.io',
   primaryTagline: 'Your Vision. Our Engineering.',
   secondaryTagline: 'Innovation Begins Here.',
-  brandStatement: 'We turn ambitious ideas into exceptional digital experiences.',
+  foundersTagline: 'Three Minds. One Vision.',
+  brandStatement: 'We transform your requirements into thoughtfully designed, precisely engineered digital products.',
   heroLabel: 'INDEPENDENT TECHNOLOGY & DEVELOPMENT STUDIO',
-  heroDescription:
-    'We design and develop custom digital solutions that transform your requirements into powerful, scalable and meaningful products.',
   footerStatement: 'Designed with purpose. Engineered with ambition.',
 
   /**
-   * Direct contact information (optional).
-   * Keep empty until official company channels are ready.
+   * Optional direct contact details.
+   * Keep empty until official company channels are ready — empty fields remain hidden.
    */
   contact: {
     email: '',
@@ -35,8 +27,7 @@ export const SITE_CONFIG = {
   },
 
   /**
-   * Social profiles. Add official URLs as they go live.
-   * Only entries with a non-empty `href` are rendered in the footer.
+   * Official social profiles (only entries with a non-empty URL are rendered).
    */
   socialLinks: [
     {
@@ -62,17 +53,19 @@ export const SITE_CONFIG = {
   ] satisfies SocialLink[],
 
   /**
-   * External form submission endpoint (compatible with static GitHub Pages hosting).
-   * Supported out of the box: Formspree (e.g. "https://formspree.io/f/yourFormId"),
-   * Web3Forms ("https://api.web3forms.com/submit"), or any custom HTTPS endpoint accepting JSON POST.
-   *
-   * Also configurable via Vite environment variable: VITE_INQUIRY_ENDPOINT
-   * When left empty, the inquiry form clearly indicates that live submission is not yet enabled
-   * and lets visitors copy a structured summary of their project brief.
+   * Supabase external backend configuration (public anon key only — NEVER put service_role keys here!).
+   * Set via Vite environment variables:
+   * - VITE_SUPABASE_URL
+   * - VITE_SUPABASE_ANON_KEY
+   * - VITE_INQUIRY_FUNCTION_NAME (defaults to 'submit-inquiry')
+   * - VITE_ENABLE_ATTACHMENTS ('true' once private bucket 'inquiry-attachments' is configured)
    */
-  inquiry: {
-    endpoint: (import.meta.env.VITE_INQUIRY_ENDPOINT as string | undefined)?.trim() ?? '',
-    web3FormsAccessKey: (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ?? '',
+  supabase: {
+    url: (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? '',
+    anonKey: (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ?? '',
+    inquiryFunctionName:
+      (import.meta.env.VITE_INQUIRY_FUNCTION_NAME as string | undefined)?.trim() || 'submit-inquiry',
+    enableAttachments: import.meta.env.VITE_ENABLE_ATTACHMENTS === 'true',
   },
 } as const;
 

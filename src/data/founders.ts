@@ -1,10 +1,3 @@
-/**
- * Founding team configuration.
- * All three co-founders receive equal visual prominence and presentation.
- * Add official portrait URLs, short biographies, LinkedIn, and GitHub links as desired.
- * Leave optional fields empty to keep minimalist placeholders and hide unconfigured links.
- */
-
 export interface Founder {
   id: string;
   index: string;
@@ -15,10 +8,17 @@ export interface Founder {
   photoUrl?: string;
   photoAlt?: string;
   bio?: string;
+  interests?: string[];
   linkedinUrl?: string;
   githubUrl?: string;
+  portfolioUrl?: string;
 }
 
+/**
+ * Founding team data.
+ * All three co-founders receive identical visual weight, typography and presentation.
+ * Update real portraits, biographies, interests and verified links here.
+ */
 export const FOUNDERS: Founder[] = [
   {
     id: 'shri-nithish',
@@ -30,8 +30,10 @@ export const FOUNDERS: Founder[] = [
     photoUrl: '',
     photoAlt: 'Portrait of Shri Nithish, Co-Founder of TRIVORA',
     bio: '',
+    interests: [],
     linkedinUrl: '',
     githubUrl: '',
+    portfolioUrl: '',
   },
   {
     id: 'pavinesh',
@@ -43,8 +45,10 @@ export const FOUNDERS: Founder[] = [
     photoUrl: '',
     photoAlt: 'Portrait of Pavinesh, Co-Founder of TRIVORA',
     bio: '',
+    interests: [],
     linkedinUrl: '',
     githubUrl: '',
+    portfolioUrl: '',
   },
   {
     id: 'murasoli',
@@ -56,7 +60,9 @@ export const FOUNDERS: Founder[] = [
     photoUrl: '',
     photoAlt: 'Portrait of Murasoli, Co-Founder of TRIVORA',
     bio: '',
+    interests: [],
     linkedinUrl: '',
     githubUrl: '',
+    portfolioUrl: '',
   },
 ];

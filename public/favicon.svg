@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#080808"/>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="11.25" stroke="#262626" stroke-width="1.5"/>
-  <!-- Three independent elements converging into one unified TRIVORA monolith -->
-  <path d="M14 19H50V24H14V19Z" fill="#FFFFFF"/>
-  <path d="M23 28.5L29 28.5V47H23V28.5Z" fill="#A1A1AA" opacity="0.9"/>
-  <path d="M35 28.5L41 28.5V47H35V28.5Z" fill="#FFFFFF"/>
-  <rect x="29" y="28.5" width="6" height="18.5" fill="#E4E4E7" opacity="0.45"/>
+  <rect width="64" height="64" rx="14" fill="#050505"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#262626" stroke-width="1.5"/>
+  <!-- Three converging precision elements representing Shri Nithish, Pavinesh & Murasoli -->
+  <path d="M32 13L47 21.66L41 25.12L32 19.92L23 25.12L17 21.66L32 13Z" fill="#FFFFFF"/>
+  <path d="M15.5 24.5L21.5 27.96V38.35L30.5 43.55V50.48L15.5 41.82V24.5Z" fill="#A1A1AA"/>
+  <path d="M48.5 24.5V41.82L33.5 50.48V43.55L42.5 38.35V27.96L48.5 24.5Z" fill="#E4E4E7"/>
+  <polygon points="32,27 36.5,29.6 36.5,34.8 32,37.4 27.5,34.8 27.5,29.6" fill="#FFFFFF" opacity="0.92"/>
 </svg>
