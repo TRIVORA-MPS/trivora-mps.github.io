@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROJECT_FILTERS, type ProjectCategoryFilter } from '../data/projects';
 import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
-import { HeaderParticleField } from '../components/flagship/HeaderParticleField';
 import { EDITORIAL_EASE } from '../components/Reveal';
 import { CurtainImage, InteractiveTiltStage } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -72,7 +71,7 @@ export default function ProjectsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.38, delay: idx * 0.04, ease: EDITORIAL_EASE }}
-                className="group relative isolate overflow-hidden"
+                className="group"
               >
                 <Link to={`/projects/${project.slug}`} className="block">
                   <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#1E1E1E] hover:border-[#3F3F46] bg-[#0B0B0B] overflow-hidden transition-colors">
@@ -129,10 +128,6 @@ export default function ProjectsPage() {
                     </div>
                   </div>
                 </Link>
-                <HeaderParticleField
-                  variant="center"
-                  className="z-20 opacity-45 mix-blend-screen"
-                />
               </motion.article>
             ))}
           </AnimatePresence>

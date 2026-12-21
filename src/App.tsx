@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { IntroSplash } from './components/IntroSplash';
 import { ScrollProgress } from './components/ScrollProgress';
 import { FlagshipNav } from './components/flagship/FlagshipNav';
+import { HeaderParticleField } from './components/flagship/HeaderParticleField';
 import { Footer } from './components/Footer';
 import { PageTransition } from './components/PageTransition';
 
@@ -206,6 +207,11 @@ export default function App() {
           </main>
 
           <Footer />
+          <HeaderParticleField
+            fixed
+            variant="horizon"
+            className="z-[41] opacity-55 mix-blend-screen"
+          />
         </div>
       </HashRouter>
     </MotionConfig>

@@ -16,6 +16,7 @@ interface Particle {
 
 interface HeaderParticleFieldProps {
   variant?: 'center' | 'left' | 'triad' | 'horizon';
+  fixed?: boolean;
   className?: string;
 }
 
@@ -28,7 +29,11 @@ interface HeaderParticleFieldProps {
  * pauses offscreen via IntersectionObserver, and falls back statically for
  * prefers-reduced-motion.
  */
-export function HeaderParticleField({ variant = 'left', className = '' }: HeaderParticleFieldProps) {
+export function HeaderParticleField({
+  variant = 'left',
+  fixed = false,
+  className = '',
+}: HeaderParticleFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -76,10 +81,10 @@ export function HeaderParticleField({ variant = 'left', className = '' }: Header
 
     const resize = () => {
       const parent = canvas.parentElement;
-      if (!parent) return;
+      if (!parent && !fixed) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = parent.clientWidth;
-      height = parent.clientHeight;
+      width = fixed ? window.innerWidth : parent!.clientWidth;
+      height = fixed ? window.innerHeight : parent!.clientHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       canvas.style.width = `${width}px`;
@@ -264,13 +269,13 @@ export function HeaderParticleField({ variant = 'left', className = '' }: Header
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, [prefersReducedMotion, variant]);
+  }, [fixed, prefersReducedMotion, variant]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}
+      className={`${fixed ? 'fixed' : 'absolute'} inset-0 w-full h-full pointer-events-none ${className}`}
     />
   );
 }

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { HeaderParticleField } from './HeaderParticleField';
 
 interface ArchitecturalHeaderProps {
   eyebrow: string;
@@ -78,9 +77,6 @@ export function ArchitecturalHeader({
         {/* Flanking dark concrete architectural fins */}
         <div className="hidden md:block absolute inset-y-0 left-[6%] w-px bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent" />
         <div className="hidden md:block absolute inset-y-0 right-[6%] w-px bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent" />
-
-        {/* Living ambient + mouse-reactive icy-platinum particle universe */}
-        <HeaderParticleField variant={variant} />
 
         {/* Subtle reflective obsidian ground line */}
         <div
