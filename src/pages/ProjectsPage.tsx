@@ -37,44 +37,81 @@ export default function ProjectsPage() {
         variant="left"
       />
       <section className="section-container py-16 sm:py-20">
-        <div className="mb-10">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8FA1B5] mb-3">
-            Built by TRIVORA · Live demos
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
-            Explore the live work.
-          </h2>
+        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#8FA1B5]">
+              Selected work · Live experiences
+            </p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-[-0.04em] text-white">
+              Five ideas.
+              <span className="block text-[#9AA4B0]">Five live worlds.</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+              Explore each working demo firsthand, from a considered optical showroom to an
+              editorial tea store and personal portfolios.
+            </p>
+            <p className="mt-4 font-mono text-[10px] tracking-[0.2em] uppercase text-[#71717A]">
+              TRIVORA Studio · 01—05
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {LIVE_DEMO_PROJECTS.map((project) => (
             <article
               key={project.url}
-              className="flex flex-col border border-[#1E1E1E] bg-[#0B0B0B] p-6 sm:p-7"
+              className={`group relative isolate flex min-h-[330px] flex-col overflow-hidden border border-white/[0.1] bg-[#08090C] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-white/30 ${
+                project.index === '01' ? 'md:col-span-2 xl:col-span-2' : ''
+              }`}
             >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A]">
-                  {project.index} / 05
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 70% 70% at 100% 0%, rgba(220,233,247,0.10), transparent 72%)',
+                }}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 right-5 select-none font-display text-[10rem] font-semibold leading-none tracking-[-0.08em] text-white/[0.025] transition-colors duration-500 group-hover:text-white/[0.055]"
+              >
+                {project.index}
+              </span>
+              <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/[0.1] pb-4">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#A1AAB5]">
+                  LIVE DEMO / {project.index}
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#8FA1B5] text-right">
+                <span className="flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] uppercase text-[#8FA1B5]">
+                  <span className="h-1.5 w-1.5 bg-[#DCE9F7] shadow-[0_0_10px_rgba(220,233,247,0.7)]" />
                   {project.category}
                 </span>
               </div>
-              <h3 className="mt-8 font-display text-xl font-medium text-white">
-                {project.name}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#A1A1AA]">
-                {project.description}
-              </p>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-7 inline-flex items-center gap-2 border-t border-[#262626] pt-4 text-sm font-medium text-white transition-colors hover:text-[#DCE9F7]"
-              >
-                <span>Open live demo</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="relative z-10 mt-8">
+                <h3
+                  className={`max-w-2xl font-display font-medium leading-tight tracking-[-0.025em] text-white ${
+                    project.index === '01' ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-2xl'
+                  }`}
+                >
+                  {project.name}
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A1A1AA]">
+                  {project.description}
+                </p>
+              </div>
+              <div className="relative z-10 mt-auto pt-8">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-3 border border-white/15 px-4 py-3 text-xs font-mono tracking-[0.14em] uppercase text-white transition-colors hover:border-white hover:bg-white hover:text-[#050505]"
+                >
+                  <span>Explore live demo</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
             </article>
           ))}
         </div>
