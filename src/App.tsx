@@ -17,6 +17,7 @@ const ProcessPage = lazy(() => import('./pages/ProcessPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const FoundersPage = lazy(() => import('./pages/FoundersPage'));
+const FounderProfilePage = lazy(() => import('./pages/FounderProfilePage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const StartProjectPage = lazy(() => import('./pages/StartProjectPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -121,6 +122,14 @@ function AnimatedRoutes() {
           element={
             <PageTransition>
               <FoundersPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/founders/:slug"
+          element={
+            <PageTransition>
+              <FounderProfilePage />
             </PageTransition>
           }
         />

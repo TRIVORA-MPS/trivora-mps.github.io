@@ -23,7 +23,8 @@ All routes use `HashRouter` for zero refresh 404 errors on GitHub Pages with rou
 - `/#/process` — 6-stage lifecycle with sticky visual showcase
 - `/#/projects` — Filterable showcase with studio product mockups (`Concept Project` / `Internal Prototype`)
 - `/#/projects/:slug` — Dedicated case study pages
-- `/#/founders` — Equal-prominence presentation for Shri Nithish, Pavinesh & Murasoli
+- `/#/founders` — Equal-prominence founders overview
+- `/#/founders/:slug` — Dedicated founder profile with biography and social links
 - `/#/contact` — Two-column general inquiry page & FAQ accordion
 - `/#/start-project` — 7-step split-screen Client Project Requirement Portal (INR budgets, dynamic features, style previews, PDF export)
 - `/#/admin` — Protected Founder Admin Dashboard (server-enforced Supabase Auth + RLS)
