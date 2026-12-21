@@ -256,19 +256,19 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ band */}
-      <section className="surface-light py-20 sm:py-28">
+      {/* FAQ band — unified dark obsidian 2050 chamber */}
+      <section className="py-20 sm:py-28 bg-[#08090C] border-t border-white/[0.07]">
         <div className="section-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#52525B] mb-4">
+            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8FA1B5] mb-4">
               FAQ
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#080808] tracking-[-0.025em]">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
               Common questions.
             </h2>
           </div>
 
-          <div className="lg:col-span-8 border-t border-[#D4D4D8] divide-y divide-[#D4D4D8]">
+          <div className="lg:col-span-8 border-t border-white/10 divide-y divide-white/10">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openFaq === item.id;
               return (
@@ -279,10 +279,10 @@ export default function ContactPage() {
                     onClick={() => setOpenFaq((prev) => (prev === item.id ? null : item.id))}
                     className="w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer"
                   >
-                    <span className="font-display text-lg font-medium text-[#080808]">
+                    <span className="font-display text-lg font-medium text-white">
                       {item.question}
                     </span>
-                    <span className="inline-flex items-center justify-center w-8 h-8 border border-[#A1A1AA] text-[#080808] shrink-0">
+                    <span className="inline-flex items-center justify-center w-8 h-8 border border-white/20 text-[#DCE9F7] shrink-0">
                       {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                     </span>
                   </button>
@@ -295,7 +295,7 @@ export default function ContactPage() {
                         transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-6 text-sm sm:text-[15px] text-[#3F3F46] leading-relaxed">
+                        <p className="pb-6 text-sm sm:text-[15px] text-[#A9B2BE] leading-relaxed">
                           {item.answer}
                         </p>
                       </motion.div>

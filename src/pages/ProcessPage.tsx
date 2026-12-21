@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
 import { ProcessVisualStage } from '../components/ProcessVisualStage';
-import { EDITORIAL_EASE, MaskLineReveal } from '../components/MotionPrimitives';
+import { EDITORIAL_EASE } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const CHAPTERS = [
@@ -79,21 +80,13 @@ export default function ProcessPage() {
   const current = CHAPTERS[activeIndex] ?? CHAPTERS[0];
 
   return (
-    <div className="bg-[#050505] pt-28">
-      <section className="section-container py-14 sm:py-20 border-b border-[#1A1A1A]">
-        <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-5">
-          Process
-        </p>
-        <h1
-          className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white"
-          style={{ fontSize: 'clamp(2.5rem, 6vw, 5.25rem)' }}
-        >
-          <MaskLineReveal immediate>Six chapters.</MaskLineReveal>
-          <MaskLineReveal immediate delay={0.1} className="text-[#71717A]">
-            One disciplined craft.
-          </MaskLineReveal>
-        </h1>
-      </section>
+    <div className="bg-[#050505]">
+      <ArchitecturalHeader
+        eyebrow="Our Process"
+        titleLine1="Six chapters."
+        titleLine2="From thought to reality."
+        variant="center"
+      />
 
       <section className="section-container py-16 sm:py-24">
         {/* Interactive clickable progress skip bar */}
@@ -172,14 +165,14 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="surface-light py-20">
+      <section className="py-24 bg-[#07080B] border-t border-white/[0.07]">
         <div className="section-container flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#080808] tracking-[-0.025em]">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             Begin Chapter 01.
           </h2>
           <Link
             to="/start-project"
-            className="inline-flex items-center justify-center gap-2 bg-[#080808] text-white hover:bg-[#27272A] px-7 py-3.5 text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#050505] hover:bg-[#DCE9F7] px-7 py-3.5 text-sm font-medium transition-colors"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-4 h-4" />

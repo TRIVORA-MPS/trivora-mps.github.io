@@ -3,114 +3,88 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data/services';
-import { ServiceVisualStage } from '../components/ServiceVisualStage';
-import { EDITORIAL_EASE, MaskLineReveal } from '../components/MotionPrimitives';
+import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
+import { InteractiveLabDemo, type LabDemoId } from '../components/flagship/InteractiveLabDemos';
+import { EDITORIAL_EASE } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-/**
- * V3 Interactive Services Explorer:
- * Desktop: large service index on the left, live transforming visual stage on the right.
- * Mobile: touch-friendly accordion/selector revealing each service's exclusive visual state.
- */
+function mapServiceToDemo(id: string): LabDemoId {
+  if (id.includes('website')) return 'website';
+  if (id.includes('mobile')) return 'mobile';
+  if (id.includes('ui-ux')) return 'ui-ux';
+  if (id.includes('ai')) return 'ai';
+  if (id.includes('management')) return 'management';
+  return 'software';
+}
+
 export default function ServicesPage() {
   usePageMeta({
-    title: 'Services — TRIVORA | Interactive Explorer',
+    title: 'Services — TRIVORA | The Engineering Lab',
     description:
-      'Explore TRIVORA’s 8 custom engineering and design capabilities through an interactive visual stage.',
+      'Interactive demonstrations across custom software, websites, web apps, mobile apps, AI automation and UI/UX design.',
   });
 
-  const [activeId, setActiveId] = useState(SERVICES[1].id); // Default to Website Development exclusive showcase
+  const [activeId, setActiveId] = useState(SERVICES[1].id);
   const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 
   return (
-    <div className="bg-[#050505] pt-28 min-h-screen">
-      {/* Compact Header */}
-      <section className="section-container py-14 sm:py-20 border-b border-[#1A1A1A]">
-        <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-5">
-          Capabilities
-        </p>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <h1
-            className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white"
-            style={{ fontSize: 'clamp(2.5rem, 6vw, 5.25rem)' }}
-          >
-            <MaskLineReveal immediate>Designed with purpose.</MaskLineReveal>
-            <MaskLineReveal immediate delay={0.1} className="text-[#71717A]">
-              Engineered for what matters.
-            </MaskLineReveal>
-          </h1>
-          <p className="text-sm sm:text-base text-[#A1A1AA] max-w-xs leading-relaxed">
-            Select any discipline to preview how we shape custom products.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#050505]">
+      <ArchitecturalHeader
+        eyebrow="Services · The Engineering Lab"
+        titleLine1="Test the craft."
+        titleLine2="Explore every discipline."
+        subtitle="Interact with live miniature demonstrations representing what TRIVORA engineers."
+        variant="left"
+      />
 
-      {/* Interactive Split Explorer */}
-      <section className="section-container py-14 sm:py-20">
+      <section className="section-container py-20 sm:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Service Index */}
-          <div className="lg:col-span-5 divide-y divide-[#1A1A1A] border-t border-b border-[#1A1A1A]">
-            {SERVICES.map((service) => {
-              const isActive = service.id === activeService.id;
+          {/* Discipline list */}
+          <div className="lg:col-span-5 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+            {SERVICES.map((svc) => {
+              const isActive = svc.id === activeService.id;
               return (
-                <div key={service.id}>
+                <div key={svc.id}>
                   <button
                     type="button"
-                    onMouseEnter={() => {
-                      if (window.innerWidth >= 1024) setActiveId(service.id);
-                    }}
-                    onFocus={() => setActiveId(service.id)}
-                    onClick={() => setActiveId(service.id)}
+                    onClick={() => setActiveId(svc.id)}
                     aria-pressed={isActive}
-                    className={`w-full text-left py-5 sm:py-6 flex items-center justify-between gap-4 transition-all cursor-pointer ${
-                      isActive ? 'pl-3 text-white' : 'text-[#71717A] hover:text-[#D4D4D8]'
+                    className={`w-full text-left py-5 flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                      isActive ? 'pl-3 text-white' : 'text-[#7F8792] hover:text-[#DCE2E8]'
                     }`}
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-[11px]">{service.index}</span>
-                      <span className="font-display text-xl sm:text-2xl font-medium tracking-[-0.02em]">
-                        {service.shortTitle}
-                      </span>
+                      <span className="font-mono text-[11px]">{svc.index}</span>
+                      <span className="font-display text-xl font-medium">{svc.title}</span>
                     </div>
                     <span
-                      className={`h-px transition-all duration-300 ${
-                        isActive ? 'w-8 bg-white' : 'w-3 bg-[#2E2E2E]'
+                      className={`h-px transition-all ${
+                        isActive ? 'w-7 bg-[#DCE9F7]' : 'w-2 bg-white/15'
                       }`}
-                      aria-hidden="true"
                     />
                   </button>
 
-                  {/* Mobile inline expandable visual stage */}
+                  {/* Mobile inline interactive demo */}
                   <AnimatePresence initial={false}>
                     {isActive && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                        transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
                         className="lg:hidden overflow-hidden pb-6 space-y-4"
                       >
-                        <div className="aspect-[16/10] w-full overflow-hidden border border-[#262626]">
-                          <ServiceVisualStage service={service} />
+                        <div className="border border-white/12 bg-[#0B0D10] min-h-[300px]">
+                          <InteractiveLabDemo demoId={mapServiceToDemo(svc.id)} />
                         </div>
-                        <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                          {service.shortDescription}
-                        </p>
-                        <div className="flex flex-wrap gap-3">
-                          <Link
-                            to={`/services/${service.slug}`}
-                            className="inline-flex items-center gap-1.5 bg-white text-[#050505] px-5 py-2.5 text-xs font-medium"
-                          >
-                            <span>Explore Service</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
-                          <Link
-                            to={`/start-project?service=${service.slug}`}
-                            className="inline-flex items-center gap-1.5 border border-[#3F3F46] text-white px-5 py-2.5 text-xs"
-                          >
-                            <span>Start a Project</span>
-                          </Link>
-                        </div>
+                        <p className="text-sm text-[#A1A9B3]">{svc.tagline}</p>
+                        <Link
+                          to={`/services/${svc.slug}`}
+                          className="inline-flex items-center gap-1.5 bg-white text-[#050505] px-5 py-2.5 text-xs font-medium"
+                        >
+                          <span>Service Details</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -119,51 +93,38 @@ export default function ServicesPage() {
             })}
           </div>
 
-          {/* Right: Sticky Desktop Cinematic Stage */}
-          <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-28 space-y-6">
-            <div className="aspect-[16/10] w-full border border-[#262626] bg-[#0B0B0B] overflow-hidden relative">
+          {/* Sticky live lab chamber */}
+          <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-28 border border-white/12 bg-[#0B0D10]">
+            <div className="min-h-[430px] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.id}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.99 }}
-                  transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
                   className="w-full h-full"
                 >
-                  <ServiceVisualStage service={activeService} />
+                  <InteractiveLabDemo demoId={mapServiceToDemo(activeService.id)} />
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`meta-${activeService.id}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                className="flex items-start justify-between gap-8 pt-2"
+            <div className="p-7 border-t border-white/[0.08] bg-[#0D0F13] flex items-center justify-between gap-6">
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8FA1B5]">
+                  {activeService.index} · {activeService.title}
+                </span>
+                <p className="mt-1.5 text-sm text-[#C4CBD4] max-w-md">{activeService.tagline}</p>
+              </div>
+              <Link
+                to={`/services/${activeService.slug}`}
+                className="inline-flex items-center gap-2 bg-white text-[#050505] hover:bg-[#DCE9F7] px-6 py-3 text-sm font-medium shrink-0 transition-colors"
               >
-                <div className="max-w-xl">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#71717A]">
-                    {activeService.index} · {activeService.title}
-                  </span>
-                  <p className="mt-2 text-base text-[#D4D4D8] leading-relaxed">
-                    {activeService.tagline}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <Link
-                    to={`/services/${activeService.slug}`}
-                    className="inline-flex items-center gap-2 bg-white text-[#050505] hover:bg-[#E4E4E7] px-6 py-3 text-sm font-medium transition-colors"
-                  >
-                    <span>Explore Service</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                <span>Open Lab Page</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

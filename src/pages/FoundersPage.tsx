@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { FOUNDERS } from '../data/founders';
-import { EDITORIAL_EASE, MaskLineReveal } from '../components/MotionPrimitives';
+import { ArchitecturalHeader } from '../components/flagship/ArchitecturalBackdrop';
+import { EDITORIAL_EASE } from '../components/MotionPrimitives';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 /**
@@ -20,21 +21,13 @@ export default function FoundersPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   return (
-    <div className="bg-[#050505] pt-28">
-      <section className="section-container py-14 sm:py-20 border-b border-[#1A1A1A]">
-        <p className="font-mono text-[11px] tracking-[0.24em] uppercase text-[#71717A] mb-5">
-          Founders
-        </p>
-        <h1
-          className="font-display font-semibold tracking-[-0.038em] leading-[1.0] text-white max-w-4xl"
-          style={{ fontSize: 'clamp(2.5rem, 6.2vw, 5.5rem)' }}
-        >
-          <MaskLineReveal immediate>Three minds.</MaskLineReveal>
-          <MaskLineReveal immediate delay={0.1} className="text-[#71717A]">
-            One vision.
-          </MaskLineReveal>
-        </h1>
-      </section>
+    <div className="bg-[#050505]">
+      <ArchitecturalHeader
+        eyebrow="Founders · Equal Leadership"
+        titleLine1="Three minds."
+        titleLine2="One vision."
+        variant="triad"
+      />
 
       <section className="section-container py-20 sm:py-28">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
@@ -177,14 +170,14 @@ export default function FoundersPage() {
         </div>
       </section>
 
-      <section className="surface-light py-20">
+      <section className="py-24 bg-[#07080B] border-t border-white/[0.07]">
         <div className="section-container flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#080808] tracking-[-0.025em]">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-[-0.025em]">
             Build directly with the founders.
           </h2>
           <Link
             to="/start-project"
-            className="inline-flex items-center justify-center gap-2 bg-[#080808] text-white hover:bg-[#27272A] px-7 py-3.5 text-sm font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#050505] hover:bg-[#DCE9F7] px-7 py-3.5 text-sm font-medium transition-colors"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="w-4 h-4" />
