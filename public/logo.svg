@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" fill="none">
+  <path d="M32 8L51 19L43.5 23.3L32 16.6L20.5 23.3L13 19L32 8Z" fill="#FFFFFF"/>
+  <path d="M11 22.8L18.5 27.1V40.4L30 47V55.6L11 44.6V22.8Z" fill="#A1A1AA"/>
+  <path d="M53 22.8V44.6L34 55.6V47L45.5 40.4V27.1L53 22.8Z" fill="#E4E4E7"/>
+  <polygon points="32,25.5 37.8,28.85 37.8,35.55 32,38.9 26.2,35.55 26.2,28.85" fill="#FFFFFF"/>
+  <text x="78" y="43" fill="#F4F7FA" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="3.8">TRIVORA</text>
+</svg>

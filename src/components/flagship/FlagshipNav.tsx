@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { PRIMARY_NAV_ROUTES } from '../../data/navigation';
-import { TrivoraMark } from '../TrivoraMark';
 import { EDITORIAL_EASE } from '../MotionPrimitives';
 
 /**
@@ -54,14 +53,16 @@ export function FlagshipNav() {
       >
         <div className="section-container h-[76px] flex items-center justify-between gap-4">
           {/* Left: TRIVORA mark + wordmark */}
-          <Link to="/" className="inline-flex items-center gap-3 shrink-0 group">
-            <TrivoraMark
-              size={21}
-              className="transition-transform duration-500 group-hover:rotate-[60deg]"
+          <Link
+            to="/"
+            aria-label={`${SITE_CONFIG.name} — Home`}
+            className="inline-flex items-center shrink-0 group"
+          >
+            <img
+              src="/logo.svg"
+              alt=""
+              className="h-7 w-auto transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <span className="font-display text-[13px] sm:text-[15px] font-bold tracking-[0.26em] uppercase text-white whitespace-nowrap">
-              {SITE_CONFIG.name}
-            </span>
           </Link>
 
           {/* Center: Always-visible desktop horizontal navigation */}
@@ -151,11 +152,12 @@ export function FlagshipNav() {
             transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
           >
             <div className="fixed top-0 inset-x-0 h-[76px] flex items-center justify-between px-5 sm:px-8 border-b border-white/[0.08] bg-[#050505]">
-              <Link to="/" className="inline-flex items-center gap-2.5">
-                <TrivoraMark size={20} />
-                <span className="font-display text-[13px] font-bold tracking-[0.26em] uppercase text-white">
-                  {SITE_CONFIG.name}
-                </span>
+              <Link
+                to="/"
+                aria-label={`${SITE_CONFIG.name} — Home`}
+                className="inline-flex items-center"
+              >
+                <img src="/logo.svg" alt="" className="h-7 w-auto" />
               </Link>
               <button
                 type="button"
