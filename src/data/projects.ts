@@ -72,6 +72,14 @@ export const LIVE_DEMO_PROJECTS: LiveDemoProject[] = [
       'A movie discovery experience for exploring trending, popular, and top-rated films with genre filters and a watchlist.',
     url: 'https://one-peice.vercel.app/',
   },
+  {
+    index: '07',
+    name: 'ULTRON — AI Agent',
+    category: 'AI & Automation · Cloud agent',
+    description:
+      'A cloud-hosted AI agent with a holographic command interface for conversational assistance, voice interaction, and memory workflows.',
+    url: 'https://huggingface.co/spaces/Murasoli/Ultron',
+  },
 ];
 
 export interface ProjectItem {
