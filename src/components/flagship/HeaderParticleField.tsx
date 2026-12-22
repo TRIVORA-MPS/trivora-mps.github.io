@@ -46,6 +46,7 @@ export function HeaderParticleField({
     let width = 0;
     let height = 0;
     let rafId = 0;
+    let lastFrameTime = 0;
     let isVisible = true;
     let isPageVisible = !document.hidden;
     let particles: Particle[] = [];
@@ -141,10 +142,14 @@ export function HeaderParticleField({
 
     resize();
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || window.innerWidth < 768) {
       drawStaticFrame();
-      window.addEventListener('resize', resize);
-      return () => window.removeEventListener('resize', resize);
+      const handleStaticResize = () => {
+        resize();
+        drawStaticFrame();
+      };
+      window.addEventListener('resize', handleStaticResize);
+      return () => window.removeEventListener('resize', handleStaticResize);
     }
 
     const io = new IntersectionObserver(
@@ -159,19 +164,21 @@ export function HeaderParticleField({
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.addEventListener('pointerleave', handlePointerLeave);
 
-    let time = 0;
+    let animationPhase = 0;
     const linkRadius = width < 768 ? 82 : variant === 'triad' ? 110 : 96;
     const mouseRadius = 180;
 
-    const render = () => {
+    const render = (timestamp: number) => {
       if (!isPageVisible) {
         rafId = 0;
         return;
       }
       rafId = window.requestAnimationFrame(render);
       if (!isVisible) return;
+      if (timestamp - lastFrameTime < 1000 / 30) return;
+      lastFrameTime = timestamp;
 
-      time += 0.012;
+      animationPhase += 0.012;
       ctx.clearRect(0, 0, width, height);
 
       // Smoothly follow pointer with weighted damping
@@ -200,8 +207,8 @@ export function HeaderParticleField({
         const p = particles[i];
 
         // Ambient static drift (always moving gently)
-        p.x += p.baseVx + Math.sin(time * 0.8 + p.phase) * 0.08 * p.depth + p.vx;
-        p.y += p.baseVy + Math.cos(time * 0.7 + p.phase) * 0.06 * p.depth + p.vy;
+        p.x += p.baseVx + Math.sin(animationPhase * 0.8 + p.phase) * 0.08 * p.depth + p.vx;
+        p.y += p.baseVy + Math.cos(animationPhase * 0.7 + p.phase) * 0.06 * p.depth + p.vy;
 
         // Friction damps impulse velocity smoothly back to ambient drift
         p.vx *= 0.92;
@@ -233,7 +240,7 @@ export function HeaderParticleField({
         else if (p.y > height + pad) p.y = -pad;
 
         // Subtle shimmer + cursor energize boost
-        const twinkle = 0.78 + 0.22 * Math.sin(time * 1.4 + p.phase);
+        const twinkle = 0.78 + 0.22 * Math.sin(animationPhase * 1.4 + p.phase);
         const alpha = Math.min(0.95, p.alpha * twinkle + mouseEnergy * 0.55);
         const radius = p.size + mouseEnergy * 1.35;
 
@@ -275,7 +282,7 @@ export function HeaderParticleField({
       }
     };
 
-    if (isPageVisible) render();
+    if (isPageVisible) rafId = window.requestAnimationFrame(render);
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {

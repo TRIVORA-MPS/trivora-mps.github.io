@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
-export function ArrivalManifestoFallback() {
+interface ArrivalManifestoFallbackProps {
+  onEnable3D?: () => void;
+}
+
+export function ArrivalManifestoFallback({ onEnable3D }: ArrivalManifestoFallbackProps) {
   return (
     <>
       <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#050505] pt-28 pb-8">
@@ -47,6 +51,15 @@ export function ArrivalManifestoFallback() {
               Explore TRIVORA
             </button>
           </div>
+          {onEnable3D && (
+            <button
+              type="button"
+              onClick={onEnable3D}
+              className="relative z-10 mt-6 font-mono text-[9px] tracking-[0.18em] uppercase text-[#85888E] transition-colors hover:text-white"
+            >
+              Load cinematic 3D
+            </button>
+          )}
         </div>
 
         <div className="section-container relative z-10 flex items-center justify-between border-t border-white/10 pt-6">

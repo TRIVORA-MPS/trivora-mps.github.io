@@ -11,7 +11,7 @@ interface IntroSplashProps {
 }
 
 /**
- * V3 Signature Opening Sequence (~1.9s, once per session):
+ * V3 Signature Opening Sequence (under 1s, once per desktop session):
  * Three metallic geometric fragments enter from distinct directions,
  * converge into the TRIVORA symbol, a beam of light reveals the surface,
  * the wordmark appears, followed by "Three Minds. One Vision."
@@ -20,7 +20,10 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem(SESSION_KEY) !== '1';
+      return (
+        sessionStorage.getItem(SESSION_KEY) !== '1' &&
+        !window.matchMedia('(max-width: 767px)').matches
+      );
     } catch {
       return false;
     }
@@ -41,7 +44,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
       }
       setVisible(false);
       onComplete();
-    }, 1950);
+    }, 900);
 
     return () => window.clearTimeout(timer);
   }, [visible, prefersReducedMotion, onComplete]);
@@ -91,7 +94,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                   fill="url(#introMetalA)"
                   initial={{ y: -34, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
                 />
                 {/* Fragment 2 — enters from bottom-left */}
                 <motion.path
@@ -99,7 +102,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                   fill="url(#introMetalB)"
                   initial={{ x: -30, y: 22, opacity: 0 }}
                   animate={{ x: 0, y: 0, opacity: 1 }}
-                  transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.38, delay: 0.04, ease: EDITORIAL_EASE }}
                 />
                 {/* Fragment 3 — enters from bottom-right */}
                 <motion.path
@@ -107,7 +110,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                   fill="url(#introMetalC)"
                   initial={{ x: 30, y: 22, opacity: 0 }}
                   animate={{ x: 0, y: 0, opacity: 1 }}
-                  transition={{ duration: 0.65, delay: 0.14, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.38, delay: 0.08, ease: EDITORIAL_EASE }}
                 />
                 {/* Core locks in */}
                 <motion.polygon
@@ -116,7 +119,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   style={{ transformOrigin: '32px 32px' }}
-                  transition={{ duration: 0.42, delay: 0.56, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.22, delay: 0.18, ease: EDITORIAL_EASE }}
                 />
               </svg>
 
@@ -126,7 +129,7 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                 className="absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent skew-x-[-22deg]"
                 initial={{ x: '-140%', opacity: 0 }}
                 animate={{ x: '360%', opacity: [0, 1, 0] }}
-                transition={{ duration: 0.62, delay: 0.72, ease: 'easeInOut' }}
+                transition={{ duration: 0.3, delay: 0.22, ease: 'easeInOut' }}
               />
             </div>
 
@@ -147,8 +150,8 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
                     initial={{ y: '110%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
                     transition={{
-                      duration: 0.46,
-                      delay: 0.72 + idx * 0.04,
+                      duration: 0.25,
+                      delay: 0.3 + idx * 0.025,
                       ease: EDITORIAL_EASE,
                     }}
                   >
@@ -162,14 +165,14 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
               className="h-px w-full max-w-[260px] mt-5 platinum-rule"
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 1.02, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.22, delay: 0.45, ease: EDITORIAL_EASE }}
             />
 
             <motion.p
               className="mt-4 font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#A1A1AA]"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 1.18, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.22, delay: 0.5, ease: EDITORIAL_EASE }}
             >
               Three Minds. One Vision.
             </motion.p>

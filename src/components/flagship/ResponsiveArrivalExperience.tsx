@@ -17,6 +17,7 @@ function prefersStaticExperience() {
 
 export function ResponsiveArrivalExperience() {
   const [useStaticExperience, setUseStaticExperience] = useState(prefersStaticExperience);
+  const [enable3D, setEnable3D] = useState(false);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia('(max-width: 767px)');
@@ -33,7 +34,13 @@ export function ResponsiveArrivalExperience() {
     };
   }, []);
 
-  if (useStaticExperience) return <ArrivalManifestoFallback />;
+  if (useStaticExperience || !enable3D) {
+    return (
+      <ArrivalManifestoFallback
+        onEnable3D={useStaticExperience ? undefined : () => setEnable3D(true)}
+      />
+    );
+  }
 
   return (
     <Suspense fallback={<ArrivalManifestoFallback />}>
