@@ -77,7 +77,7 @@ export const LIVE_DEMO_PROJECTS: LiveDemoProject[] = [
     name: 'ULTRON — AI Agent',
     category: 'AI & Automation · Cloud agent',
     description:
-      'A cloud-hosted AI agent with a holographic command interface for conversational assistance, voice interaction, and memory workflows.',
+      'A cloud-hosted AI agent with a holographic command interface for conversational assistance, voice interaction, and memory workflows. Password-protected; contact TRIVORA privately for access credentials.',
     url: 'https://huggingface.co/spaces/Murasoli/Ultron',
   },
 ];
