@@ -47,6 +47,7 @@ export function HeaderParticleField({
     let height = 0;
     let rafId = 0;
     let isVisible = true;
+    let isPageVisible = !document.hidden;
     let particles: Particle[] = [];
 
     const pointer = {
@@ -59,7 +60,7 @@ export function HeaderParticleField({
 
     const seedParticles = () => {
       const isMobile = width < 768;
-      const density = isMobile ? 55 : Math.min(Math.floor((width * height) / 7200), 135);
+      const density = isMobile ? 28 : Math.min(Math.floor((width * height) / 10500), 90);
       particles = Array.from({ length: density }, () => {
         const depth = 0.45 + Math.random() * 0.75;
         const angle = Math.random() * Math.PI * 2;
@@ -82,7 +83,7 @@ export function HeaderParticleField({
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent && !fixed) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5);
       width = fixed ? window.innerWidth : parent!.clientWidth;
       height = fixed ? window.innerHeight : parent!.clientHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
@@ -128,6 +129,16 @@ export function HeaderParticleField({
       pointer.active = false;
     };
 
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible && rafId === 0) {
+        rafId = window.requestAnimationFrame(render);
+      } else if (!isPageVisible && rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     resize();
 
     if (prefersReducedMotion) {
@@ -149,10 +160,14 @@ export function HeaderParticleField({
     document.addEventListener('pointerleave', handlePointerLeave);
 
     let time = 0;
-    const linkRadius = variant === 'triad' ? 128 : 118;
+    const linkRadius = width < 768 ? 82 : variant === 'triad' ? 110 : 96;
     const mouseRadius = 180;
 
     const render = () => {
+      if (!isPageVisible) {
+        rafId = 0;
+        return;
+      }
       rafId = window.requestAnimationFrame(render);
       if (!isVisible) return;
 
@@ -260,11 +275,13 @@ export function HeaderParticleField({
       }
     };
 
-    render();
+    if (isPageVisible) render();
 
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
       window.cancelAnimationFrame(rafId);
       io.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('pointerleave', handlePointerLeave);

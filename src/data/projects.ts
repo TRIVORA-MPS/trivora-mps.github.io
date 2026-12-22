@@ -146,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     developmentApproach:
       'Modular TypeScript components compiled with Vite, optimized Tailwind CSS tokens and lightweight Framer Motion transitions.',
     technologies: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    imageUrl: '/images/project-editorial-desktop.jpg',
+    imageUrl: '/images/project-editorial-desktop.webp',
     imageAlt: 'Editorial Digital Flagship website concept shown on a frameless studio monitor',
     mockupVariant: 'desktop-editorial',
   },
@@ -181,7 +181,7 @@ export const PROJECTS: ProjectItem[] = [
     developmentApproach:
       'React and Next.js-compatible component architecture backed by TypeScript contracts and modular REST/serverless endpoints.',
     technologies: ['Next.js', 'React', 'TypeScript', 'REST APIs', 'PostgreSQL'],
-    imageUrl: '/images/svc-website-devices.jpg',
+    imageUrl: '/images/svc-website-devices.webp',
     imageAlt: 'Synced Studio Web Platform running simultaneously across monitor, tablet and smartphone',
     mockupVariant: 'webapp-suite',
   },
@@ -216,7 +216,7 @@ export const PROJECTS: ProjectItem[] = [
     developmentApproach:
       'Flutter cross-platform UI engineered against structured API schemas with dedicated state management and responsive scaling.',
     technologies: ['Flutter', 'Dart', 'TypeScript', 'Node.js', 'REST APIs'],
-    imageUrl: '/images/svc-mobile-trio.jpg',
+    imageUrl: '/images/svc-mobile-trio.webp',
     imageAlt: 'Field Companion Mobile Suite displayed on three suspended matte-titanium smartphones',
     mockupVariant: 'mobile-trio',
   },
@@ -251,7 +251,7 @@ export const PROJECTS: ProjectItem[] = [
     developmentApproach:
       'Serverless Edge Function orchestration connecting structured validation rules, optional AI extraction providers and auditable PostgreSQL state transitions.',
     technologies: ['Python', 'TypeScript', 'Supabase Edge', 'PostgreSQL', 'REST APIs'],
-    imageUrl: '/images/project-ai-mobile.jpg',
+    imageUrl: '/images/project-ai-mobile.webp',
     imageAlt: 'Intelligent Document Flow AI review and workflow automation prototype on two matte-black phones',
     mockupVariant: 'mobile-ai',
   },
@@ -286,7 +286,7 @@ export const PROJECTS: ProjectItem[] = [
     developmentApproach:
       'Component-driven TypeScript frontend engineered directly atop normalized relational PostgreSQL schemas and strict access policies.',
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase RLS'],
-    imageUrl: '/images/project-ops-laptop.jpg',
+    imageUrl: '/images/project-ops-laptop.webp',
     imageAlt: 'Operations Command Architecture custom software dashboard on a matte-black laptop over a dark monolith',
     mockupVariant: 'laptop-ops',
   },

@@ -52,6 +52,8 @@ export default function ProjectDetailPage() {
             <img
               src={project.imageUrl}
               alt={project.imageAlt || project.name}
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
           </div>

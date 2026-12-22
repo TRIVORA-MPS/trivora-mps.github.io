@@ -169,7 +169,7 @@ export default function ProjectsPage() {
                     >
                       <InteractiveTiltStage className="w-full h-full" intensity={3.5}>
                         <CurtainImage
-                          src={project.imageUrl || '/images/project-ops-laptop.jpg'}
+                          src={project.imageUrl || '/images/project-ops-laptop.webp'}
                           alt={project.imageAlt || project.name}
                           containerClassName="w-full h-full"
                         />

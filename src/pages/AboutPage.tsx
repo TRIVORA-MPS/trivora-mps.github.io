@@ -72,7 +72,7 @@ export default function AboutPage() {
       <section className="section-container py-16 sm:py-24">
         <div className="aspect-[16/9] sm:aspect-[21/10] border border-white/10 overflow-hidden">
           <CurtainImage
-            src="/images/about-atrium.jpg"
+            src="/images/about-atrium.webp"
             alt="Monochromatic concrete and steel architectural atrium"
             containerClassName="w-full h-full"
             loading="eager"
@@ -123,7 +123,7 @@ export default function AboutPage() {
       <section className="bg-[#050505]">
         <ScrollParallaxFrame distance={30} className="aspect-[16/8] sm:aspect-[21/9] w-full">
           <CurtainImage
-            src="/images/about-concrete-monolith.jpg"
+            src="/images/about-concrete-monolith.webp"
             alt="Sculptural concrete walls opening to silver daylight"
             containerClassName="w-full h-[116%] -mt-[4%]"
           />

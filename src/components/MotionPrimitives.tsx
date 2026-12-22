@@ -70,7 +70,14 @@ export function CurtainImage({
   if (prefersReducedMotion) {
     return (
       <div className={`overflow-hidden ${containerClassName}`}>
-        <img src={src} alt={alt} loading={loading} className={`w-full h-full object-cover ${className}`} />
+        <img
+          src={src}
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          fetchPriority={loading === 'eager' ? 'high' : 'auto'}
+          className={`w-full h-full object-cover ${className}`}
+        />
       </div>
     );
   }
@@ -87,6 +94,8 @@ export function CurtainImage({
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
+        fetchPriority={loading === 'eager' ? 'high' : 'auto'}
         initial={{ scale: 1.09 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 'some' }}

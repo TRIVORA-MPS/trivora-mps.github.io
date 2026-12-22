@@ -17,8 +17,9 @@ export function ServiceVisualStage({ service }: ServiceVisualStageProps) {
     return (
       <InteractiveTiltStage className="w-full h-full" intensity={4}>
         <img
-          src="/images/svc-website-devices.jpg"
+          src="/images/svc-website-devices.webp"
           alt="Responsive website displayed across desktop, tablet and smartphone"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </InteractiveTiltStage>
@@ -29,8 +30,9 @@ export function ServiceVisualStage({ service }: ServiceVisualStageProps) {
     return (
       <InteractiveTiltStage className="w-full h-full" intensity={5}>
         <img
-          src="/images/svc-mobile-trio.jpg"
+          src="/images/svc-mobile-trio.webp"
           alt="Floating matte-titanium smartphones showcasing mobile application design"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </InteractiveTiltStage>

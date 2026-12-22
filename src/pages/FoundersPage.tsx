@@ -46,6 +46,7 @@ export default function FoundersPage() {
                     src={founder.photoUrl}
                     alt={founder.photoAlt || `${founder.name}, Co-Founder, TRIVORA`}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover opacity-65 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-85"
                   />
                 ) : (

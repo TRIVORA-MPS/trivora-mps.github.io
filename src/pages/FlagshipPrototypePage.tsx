@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { ArrivalManifestoExperience } from '../components/flagship/ArrivalManifestoExperience';
+import { ResponsiveArrivalExperience } from '../components/flagship/ResponsiveArrivalExperience';
 import { InteractiveLabDemo, type LabDemoId } from '../components/flagship/InteractiveLabDemos';
 import { PROJECTS } from '../data/projects';
 import { EDITORIAL_EASE, InteractiveTiltStage } from '../components/MotionPrimitives';
@@ -79,7 +79,7 @@ export default function FlagshipPrototypePage() {
   return (
     <div className="bg-[#050505]">
       {/* SCENES 01 & 02 */}
-      <ArrivalManifestoExperience />
+      <ResponsiveArrivalExperience />
 
       {/* SCENE 03 — THE CAPABILITIES EXHIBITION */}
       <section className="relative py-28 sm:py-36 bg-[#07080A] border-t border-white/[0.07] overflow-hidden">

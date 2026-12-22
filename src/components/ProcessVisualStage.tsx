@@ -7,7 +7,7 @@ interface ProcessVisualStageProps {
 
 /**
  * Six genuinely distinct visual states for the Process page sticky stage.
- * Zero repeated images: Stage 02 uses exclusive `process-define-titanium.jpg`,
+ * Zero repeated images: Stage 02 uses exclusive `process-define-titanium.webp`,
  * while the other five stages render custom animated engineering compositions.
  */
 export function ProcessVisualStage({ stageNumber }: ProcessVisualStageProps) {
@@ -15,7 +15,7 @@ export function ProcessVisualStage({ stageNumber }: ProcessVisualStageProps) {
     return (
       <motion.img
         key="p-02"
-        src="/images/process-define-titanium.jpg"
+        src="/images/process-define-titanium.webp"
         alt="Precision machined titanium blocks representing structured requirement definition"
         initial={{ opacity: 0, scale: 1.05 }}
         animate={{ opacity: 1, scale: 1 }}

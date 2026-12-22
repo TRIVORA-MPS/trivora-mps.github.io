@@ -17,7 +17,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 /**
  * TRIVORA V3 Homepage:
  * Intentional restraint, 50%+ tighter copy, ZERO duplicated decorative imagery.
- * Exclusive images owned by Home: `hero-sculpture.jpg` & `home-chrome-ribbon.jpg`.
+ * Exclusive images owned by Home: `hero-sculpture.webp` & `home-chrome-ribbon.webp`.
  */
 export default function HomePage() {
   usePageMeta({
@@ -71,8 +71,10 @@ export default function HomePage() {
           style={{ scale: sculptureScale, y: sculptureY, perspective: 1400 }}
         >
           <motion.img
-            src="/images/hero-sculpture.jpg"
+            src="/images/hero-sculpture.webp"
             alt=""
+            decoding="async"
+            fetchPriority="high"
             className="w-full h-full object-cover object-[72%_center] md:object-center opacity-40 md:opacity-65 lg:opacity-95 select-none"
             animate={{ rotateX: tilt.rx, rotateY: tilt.ry, x: tilt.tx, y: tilt.ty }}
             transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.6 }}
@@ -206,7 +208,7 @@ export default function HomePage() {
       <section className="relative bg-[#050505] overflow-hidden">
         <ScrollParallaxFrame distance={36} className="w-full aspect-[16/8] sm:aspect-[21/9]">
           <CurtainImage
-            src="/images/home-chrome-ribbon.jpg"
+            src="/images/home-chrome-ribbon.webp"
             alt="Mirror-polished liquid chrome ribbon reflecting studio light"
             containerClassName="w-full h-[116%] -mt-[4%]"
           />

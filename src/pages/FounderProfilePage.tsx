@@ -42,6 +42,8 @@ export default function FounderProfilePage() {
               <img
                 src={founder.photoUrl}
                 alt={founder.photoAlt || `${founder.name}, Co-Founder of TRIVORA`}
+                decoding="async"
+                fetchPriority="high"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             ) : (

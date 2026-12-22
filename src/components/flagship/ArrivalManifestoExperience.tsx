@@ -180,11 +180,12 @@ export function ArrivalManifestoExperience() {
     const host = canvasHostRef.current;
     if (!host) return;
 
+    const isMobile = window.innerWidth < 768;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        powerPreference: 'high-performance',
+        antialias: !isMobile,
+        powerPreference: isMobile ? 'low-power' : 'high-performance',
         alpha: false,
       });
     } catch {
@@ -192,8 +193,7 @@ export function ArrivalManifestoExperience() {
       return;
     }
 
-    const isMobile = window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
     renderer.setPixelRatio(dpr);
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -548,9 +548,13 @@ export function ArrivalManifestoExperience() {
     const clock = new THREE.Clock();
     let rafId = 0;
 
-    const animate = () => {
+    const frameInterval = isMobile ? 1000 / 30 : 0;
+    let lastFrameTime = 0;
+    const animate = (time: number) => {
       rafId = window.requestAnimationFrame(animate);
-      if (!isInView) return;
+      if (!isInView || document.hidden) return;
+      if (frameInterval > 0 && time - lastFrameTime < frameInterval) return;
+      lastFrameTime = time;
 
       const elapsed = clock.getElapsedTime();
       const targetScroll = scrollYProgress.get();
@@ -607,7 +611,7 @@ export function ArrivalManifestoExperience() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    animate(0);
 
     return () => {
       window.cancelAnimationFrame(rafId);
@@ -645,8 +649,9 @@ export function ArrivalManifestoExperience() {
             className="absolute inset-0 bg-[#050505] flex items-center justify-center overflow-hidden"
           >
             <img
-              src="/images/hero-sculpture.jpg"
+              src="/images/hero-sculpture.webp"
               alt=""
+              decoding="async"
               className="w-full h-full object-cover opacity-55"
             />
             <div
